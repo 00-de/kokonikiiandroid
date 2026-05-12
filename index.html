@@ -584,14 +584,50 @@ onclick="readSchedule()">
 <textarea
 id="memo"
 maxlength="50"
-placeholder="50文字以内">
-</textarea>
+placeholder="50文字以内"></textarea>
 
 <button
 class="mainBtn"
 onclick="saveMemo()">
 
 💾 保存
+
+</button>
+
+<button
+class="menuBtn"
+onclick="toggleMemoHistoryPage()">
+
+📚 思い出履歴ページ
+
+</button>
+
+</div>
+
+<!-- 思い出履歴ページ -->
+
+<div
+id="memoHistoryPage"
+class="card"
+style="display:none;">
+
+<div class="sectionTitle">
+📚 思い出履歴
+</div>
+
+<div
+id="memoHistoryList"
+class="previewBox">
+
+履歴はまだありません😊
+
+</div>
+
+<button
+class="menuBtn"
+onclick="toggleMemoHistoryPage()">
+
+閉じる
 
 </button>
 
@@ -1065,12 +1101,144 @@ localStorage.getItem(
   "memo"
 ) || "";
 
+function escapeHtml(text){
+
+  return text
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+
+}
+
+function formatDateTime(date){
+
+  const y = date.getFullYear();
+  const m = String(date.getMonth()+1).padStart(2,"0");
+  const d = String(date.getDate()).padStart(2,"0");
+  const h = String(date.getHours()).padStart(2,"0");
+  const min = String(date.getMinutes()).padStart(2,"0");
+
+  return `${y}/${m}/${d} ${h}:${min}`;
+
+}
+
+function renderMemoHistory(){
+
+  const history =
+
+  JSON.parse(
+
+    localStorage.getItem(
+      "memoHistory"
+    ) || "[]"
+
+  );
+
+  memoHistoryList.innerHTML =
+
+  history.length
+
+  ?
+
+  history.map(item => `
+
+    <div style="
+    background:#fffafc;
+    padding:14px;
+    border-radius:16px;
+    margin-bottom:12px;
+    ">
+
+    <div class="small">
+    🕒 ${item.savedAt}
+    </div>
+
+    <div style="
+    margin-top:8px;
+    line-height:1.8;
+    ">
+    ${escapeHtml(item.text)}
+    </div>
+
+    </div>
+
+  `).join("")
+
+  :
+
+  "履歴はまだありません😊";
+
+}
+
+function toggleMemoHistoryPage(){
+
+  if(
+    memoHistoryPage.style.display === "none"
+    ||
+    memoHistoryPage.style.display === ""
+  ){
+
+    renderMemoHistory();
+
+    memoHistoryPage.style.display =
+    "block";
+
+    memoHistoryPage.scrollIntoView({
+      behavior:"smooth"
+    });
+
+  }else{
+
+    memoHistoryPage.style.display =
+    "none";
+
+  }
+
+}
+
 function saveMemo(){
 
   localStorage.setItem(
     "memo",
     memo.value
   );
+
+  const text =
+  memo.value.trim();
+
+  if(text){
+
+    let history =
+
+    JSON.parse(
+
+      localStorage.getItem(
+        "memoHistory"
+      ) || "[]"
+
+    );
+
+    history.unshift({
+      text:text,
+      savedAt:formatDateTime(
+        new Date()
+      )
+    });
+
+    if(history.length > 100){
+      history = history.slice(0,100);
+    }
+
+    localStorage.setItem(
+      "memoHistory",
+      JSON.stringify(history)
+    );
+
+  }
+
+  renderMemoHistory();
 
   alert("保存しました😊");
 
