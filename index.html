@@ -1,50 +1,40 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-
 <meta charset="UTF-8">
 
 <meta
 name="viewport"
-content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+content="
+width=device-width,
+initial-scale=1.0,
+viewport-fit=cover,
+maximum-scale=5
+">
 
-<meta
-name="apple-mobile-web-app-capable"
-content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffd9ec">
+<meta name="format-detection" content="telephone=no">
 
-<meta
-name="mobile-web-app-capable"
-content="yes">
-
-<meta
-name="apple-mobile-web-app-status-bar-style"
-content="default">
-
-<meta
-name="theme-color"
-content="#ffd6ea">
-
-<title>こころ日記 完全版DX+ Android版</title>
+<title>DayDreamプラス Life</title>
 
 <style>
 
 :root{
-  --baseFont:clamp(18px, 4.6vw, 24px);
-  --titleFont:clamp(28px, 7vw, 42px);
-  --cardRadius:28px;
-  --inputRadius:20px;
-  --touchMin:74px;
-  --sidePad:clamp(14px, 4vw, 20px);
-  --cardPad:clamp(18px, 4.6vw, 26px);
-  --gap:18px;
-  --shadow:0 10px 26px rgba(0,0,0,0.08);
-  --pink:#ff77aa;
-  --blue:#7dbef5;
-  --lightPink:#ffe0ec;
-  --lightGreen:#c9f7db;
-  --danger:#ff8f8f;
-  --panel:#f7f7f7;
-  --text:#333;
+  --bg1:#fff5fb;
+  --bg2:#eef7ff;
+  --card:#ffffff;
+  --text:#444;
+  --accent:#ff7fb0;
+  --shadow:0 8px 24px rgba(0,0,0,0.08);
+  --fontSize:24px;
+}
+
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
 }
 
 *{
@@ -52,2262 +42,1904 @@ content="#ffd6ea">
   -webkit-tap-highlight-color:transparent;
 }
 
-html{
-  scroll-behavior:smooth;
-  -webkit-text-size-adjust:100%;
-  text-size-adjust:100%;
-  height:100%;
-  background:#fff8fb;
-}
-
 body{
-
   margin:0;
-
-  padding:
-  max(env(safe-area-inset-top), 12px)
-  var(--sidePad)
-  max(env(safe-area-inset-bottom), 24px)
-  var(--sidePad);
-
-  min-height:100vh;
-  min-height:100dvh;
-
   font-family:
   -apple-system,
   BlinkMacSystemFont,
   "Hiragino Sans",
-  "Yu Gothic UI",
+  "Yu Gothic",
   "Meiryo",
   sans-serif;
-
-  font-size:var(--baseFont);
-
-  line-height:1.65;
-
+  background:
+  linear-gradient(
+  180deg,
+  var(--bg1),
+  var(--bg2)
+  );
   color:var(--text);
-
-  transition:0.4s;
-
-  overflow-x:hidden;
-
+  min-height:100vh;
+  padding:
+  env(safe-area-inset-top)
+  14px
+  calc(110px + env(safe-area-inset-bottom))
+  14px;
+  font-size:var(--fontSize);
+  line-height:1.6;
+  transition:0.3s;
   touch-action:manipulation;
-
-  overscroll-behavior-y:contain;
-
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-
 }
 
-/* 季節背景 */
-
-.spring{
-  background:
-  linear-gradient(
-    135deg,
-    #ffe3ef 0%,
-    #fff8fb 50%,
-    #fffdfd 100%
-  );
-}
-
-.summer{
-  background:
-  linear-gradient(
-    135deg,
-    #d9f6ff 0%,
-    #f0fcff 55%,
-    #ffffff 100%
-  );
-}
-
-.autumn{
-  background:
-  linear-gradient(
-    135deg,
-    #ffe0c1 0%,
-    #fff5e9 55%,
-    #fffdf9 100%
-  );
-}
-
-.winter{
-  background:
-  linear-gradient(
-    135deg,
-    #edf5ff 0%,
-    #fafcff 55%,
-    #ffffff 100%
-  );
-}
-
-.container{
-  width:100%;
-  max-width:860px;
-  margin:auto;
-  padding-bottom:40px;
-}
-
-.title{
-
-  text-align:center;
-
-  font-size:var(--titleFont);
-
-  font-weight:800;
-
-  letter-spacing:0.02em;
-
-  color:var(--pink);
-
-  margin:
-  6px
-  0
-  20px;
-
-  line-height:1.3;
+body.easyMode{
+  font-size:30px;
 }
 
 .card{
-
-  background:rgba(255,255,255,0.96);
-
-  border-radius:var(--cardRadius);
-
-  padding:var(--cardPad);
-
-  margin-bottom:var(--gap);
-
+  background:var(--card);
+  border-radius:26px;
+  padding:18px;
+  margin-bottom:18px;
   box-shadow:var(--shadow);
-
-  backdrop-filter:blur(6px);
 }
 
-.sectionTitle{
-
-  font-size:1.16em;
-
-  font-weight:800;
-
-  color:var(--pink);
-
-  margin-bottom:14px;
-
-  line-height:1.5;
+body.easyMode .card{
+  border-radius:30px;
+  padding:20px;
 }
 
-.big{
+.title{
   font-size:1.28em;
-  font-weight:800;
+  font-weight:bold;
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.subText{
+  text-align:center;
+  color:#777;
+  font-size:0.88em;
+  margin-top:8px;
   line-height:1.7;
-  word-break:keep-all;
+}
+
+.bigDate{
+  font-size:1.1em;
+  font-weight:bold;
+  text-align:center;
+  line-height:1.7;
 }
 
 .time{
-  font-size:1.08em;
-  margin-top:10px;
-  font-weight:700;
+  font-size:2em;
+  text-align:center;
+  font-weight:bold;
+  color:var(--accent);
+  line-height:1.25;
 }
 
-button{
-
-  width:100%;
-
-  border:none;
-
-  border-radius:22px;
-
-  padding:18px 16px;
-
-  margin:6px 0;
-
-  min-height:var(--touchMin);
-
-  font-size:1em;
-
-  font-weight:800;
-
-  cursor:pointer;
-
-  transition:
-  transform 0.18s ease,
-  opacity 0.18s ease,
-  box-shadow 0.18s ease;
-
-  touch-action:manipulation;
+.todayAgendaCard{
+  background:linear-gradient(180deg,#fff0f7,#ffffff);
+  border:2px solid #ffc0da;
+  box-shadow:0 10px 24px rgba(255,127,176,0.16);
 }
 
-button:active{
-  transform:scale(0.985);
-}
-
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible{
-  outline:3px solid rgba(125,190,245,0.45);
-  outline-offset:2px;
-}
-
-.mainBtn{
-  background:var(--blue);
-  color:white;
-  box-shadow:0 8px 18px rgba(125,190,245,0.28);
-}
-
-.menuBtn{
-  background:var(--lightPink);
-  color:#444;
-}
-
-.voice{
-  background:var(--lightGreen);
-  color:#2a4a33;
-}
-
-.emergency{
-  background:var(--danger);
-  color:white;
-  box-shadow:0 8px 18px rgba(255,143,143,0.25);
-}
-
-textarea,
-input,
-select{
-
-  width:100%;
-
-  border:none;
-
-  border-radius:var(--inputRadius);
-
-  padding:18px 16px;
-
-  margin-top:8px;
-  margin-bottom:15px;
-
-  min-height:68px;
-
-  font-size:1em;
-
-  background:var(--panel);
-
-  color:#333;
-
-  appearance:none;
-  -webkit-appearance:none;
-}
-
-input[type="date"]{
-  min-height:68px;
-}
-
-textarea{
-  min-height:132px;
-  resize:none;
-  line-height:1.7;
-}
-
-.selectBox{
-  width:100%;
-  border:none;
-  border-radius:var(--inputRadius);
-  padding:18px 16px;
-  margin-top:8px;
-  margin-bottom:15px;
-  min-height:68px;
-  font-size:1em;
-  background:var(--panel);
-  color:#333;
-}
-
-.previewBox{
-
-  background:var(--panel);
-
-  padding:18px;
-
-  border-radius:20px;
-
-  line-height:1.85;
-
-  margin-top:15px;
-
-  word-break:break-word;
-}
-
-.settingPanel{
-
-  max-height:0;
-
-  overflow:hidden;
-
-  opacity:0;
-
-  transition:
-  max-height 0.5s ease,
-  opacity 0.35s ease,
-  margin-top 0.35s ease;
-
-}
-
-.settingPanel.show{
-
-  max-height:5200px;
-
-  opacity:1;
-
-  margin-top:15px;
-}
-
-.message{
-
-  background:#fff4c8;
-
-  border-radius:20px;
-
-  padding:18px;
-
-  line-height:1.9;
-
-  word-break:break-word;
-}
-
-.weatherBox{
-  line-height:1.9;
-}
-
-.small{
-  font-size:0.8em;
-  color:#666;
+.todayAgendaDate{
+  text-align:center;
+  color:#b45c83;
+  font-weight:bold;
+  margin-bottom:12px;
   line-height:1.6;
 }
 
-.menuGrid{
+.todayAgendaSummary{
+  text-align:center;
+  margin-bottom:14px;
+}
 
-  display:grid;
+.todayAgendaCount{
+  display:inline-block;
+  padding:8px 14px;
+  border-radius:999px;
+  background:#ff7fb0;
+  color:white;
+  font-weight:bold;
+  font-size:0.9em;
+}
 
-  grid-template-columns:
-  repeat(2, minmax(0, 1fr));
-
+.todayAgendaList{
+  display:flex;
+  flex-direction:column;
   gap:12px;
 }
 
-.checkArea{
-
-  background:var(--panel);
-
-  padding:18px;
-
-  border-radius:20px;
-
-  line-height:2.1;
+.todayAgendaEmpty{
+  background:#fff;
+  border-radius:22px;
+  padding:20px;
+  text-align:center;
+  color:#888;
+  line-height:1.8;
+  box-shadow:0 4px 12px rgba(0,0,0,0.05);
 }
 
-.checkArea label{
+.todayAgendaItem{
+  background:#fff;
+  border-radius:22px;
+  padding:16px;
+  box-shadow:0 5px 14px rgba(0,0,0,0.06);
+  border-left:8px solid #ccc;
+}
+
+.todayAgendaTop{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  margin-bottom:8px;
+}
+
+.todayAgendaTitle{
+  font-size:1em;
+  font-weight:bold;
+  line-height:1.6;
+  color:#444;
+}
+
+.todayAgendaMemo{
+  margin-top:8px;
+  color:#666;
+  line-height:1.7;
+  font-size:0.9em;
+  white-space:pre-wrap;
+}
+
+.weather{
+  text-align:center;
+  line-height:1.8;
+}
+
+.weatherIcon{
+  font-size:2.1em;
+}
+
+.btn{
+  width:100%;
+  min-height:58px;
+  border:none;
+  border-radius:18px;
+  padding:14px 16px;
+  margin-top:10px;
+  font-size:1em;
+  background:#ffe1ef;
+  color:#444;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+body.easyMode .btn{
+  min-height:66px;
+  border-radius:20px;
+  padding:18px 16px;
+}
+
+.btn:active{
+  transform:scale(0.98);
+}
+
+.btnPrimary{
+  background:#ffd4e6;
+  color:#7a3d57;
+  font-weight:bold;
+}
+
+.btnSub{
+  background:#eef4ff;
+  color:#50627c;
+}
+
+.check{
   display:flex;
   align-items:center;
   gap:12px;
+  margin:12px 0;
+  line-height:1.6;
+}
+
+.switchLine{
+  background:#fff7fb;
+  border-radius:18px;
+  padding:12px 14px;
+}
+
+input[type="checkbox"]{
+  width:30px;
+  height:30px;
+  flex-shrink:0;
+}
+
+body.easyMode input[type="checkbox"]{
+  width:36px;
+  height:36px;
+}
+
+.moodGrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.moodBtn{
+  min-height:64px;
+  border:none;
+  border-radius:20px;
+  padding:16px;
+  font-size:1em;
+  background:#eef4ff;
+  cursor:pointer;
+}
+
+body.easyMode .moodBtn{
+  min-height:72px;
+  border-radius:22px;
+}
+
+.message{
+  line-height:1.8;
+  font-weight:bold;
+  color:#ff6699;
+}
+
+.member{
+  margin-top:14px;
+  padding:14px;
+  border-radius:18px;
+  background:#fff7fb;
+}
+
+.settings{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  border:none;
+  background:var(--accent);
+  color:white;
+  font-size:30px;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  z-index:20;
+}
+
+body.easyMode .settings{
+  width:86px;
+  height:86px;
+  font-size:34px;
+}
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+  padding:12px;
+}
+
+.modalContent{
+  width:100%;
+  max-width:760px;
+  max-height:88vh;
+  overflow:auto;
+  background:white;
+  border-radius:28px;
+  padding:20px;
+}
+
+input,select,textarea{
+  width:100%;
   min-height:58px;
-}
-
-.checkArea input[type="checkbox"]{
-  width:28px;
-  height:28px;
-  min-height:auto;
-  margin:0;
-  accent-color:#7dbef5;
-  flex:0 0 auto;
-}
-
-.chatUser{
-  background:#eef7ff;
-  padding:14px;
-  border-radius:16px;
-  margin-bottom:10px;
-  line-height:1.8;
-}
-
-.chatMember{
-  background:#fffaf4;
-  padding:14px;
-  border-radius:16px;
-  margin-bottom:14px;
-  line-height:1.8;
-}
-
-.aiBox{
-  background:#f4fff7;
-  padding:14px;
-  border-radius:16px;
+  padding:14px 16px;
   margin-top:10px;
+  margin-bottom:16px;
+  border-radius:16px;
+  border:1px solid #ddd;
+  font-size:18px;
+  font-family:inherit;
+  background:white;
 }
 
-.memberThinking{
-  opacity:0.92;
+body.easyMode input,
+body.easyMode select,
+body.easyMode textarea{
+  min-height:66px;
+  font-size:20px;
+  border-radius:18px;
 }
 
-.subDivider{
-  height:1px;
-  background:rgba(0,0,0,0.06);
-  margin:12px 0 16px;
+textarea{
+  min-height:110px;
+  resize:vertical;
+}
+
+.fontButtons{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+.calendarHeader{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.calendarTitle{
+  font-weight:bold;
+  text-align:center;
+  flex:1;
+}
+
+.calendarWeek,
+.calendarGrid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:8px;
+}
+
+.calendarWeek div{
+  text-align:center;
+  font-weight:bold;
+  color:#888;
+  padding:8px 0;
+  font-size:0.78em;
+}
+
+.calendarCell{
+  background:#fff7fb;
+  border-radius:18px;
+  min-height:110px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  box-shadow:0 2px 8px rgba(0,0,0,0.04);
+  padding:8px 6px 10px 6px;
+  cursor:pointer;
+  transition:0.2s;
+  overflow:hidden;
+}
+
+body.easyMode .calendarCell{
+  min-height:120px;
+}
+
+.calendarCell:active{
+  transform:scale(0.98);
+}
+
+.calendarCell.empty{
+  background:transparent;
+  box-shadow:none;
+  cursor:default;
+}
+
+.calendarCell.today{
+  background:linear-gradient(180deg,#ff7fb0,#ff96bf);
+  color:white;
+  font-weight:bold;
+}
+
+.calendarCell.hasEvent{
+  background:linear-gradient(180deg,#fff0f7,#ffe1ee);
+  border:2px solid #ff9dc4;
+  box-shadow:0 8px 18px rgba(255,127,176,0.18);
+}
+
+.calendarCell.today.hasEvent{
+  background:linear-gradient(180deg,#ff5d9a,#ff89b7);
+  border:2px solid rgba(255,255,255,0.95);
+  box-shadow:0 10px 22px rgba(255,105,155,0.34);
+}
+
+.dateNum{
+  align-self:flex-end;
+  font-weight:bold;
+  font-size:0.9em;
+}
+
+.eventCount{
+  align-self:flex-start;
+  margin-top:4px;
+  font-size:0.52em;
+  line-height:1;
+  padding:4px 8px;
   border-radius:999px;
+  background:#fff;
+  color:#ff6699;
+  font-weight:bold;
 }
 
-.stickyActionSpace{
-  scroll-margin-top:20px;
+.calendarCell.today .eventCount{
+  background:rgba(255,255,255,0.2);
+  color:white;
+  border:1px solid rgba(255,255,255,0.45);
 }
 
-@media(max-width:600px){
+.miniBadgeRow{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  margin-top:6px;
+}
+
+.miniBadge{
+  font-size:0.48em;
+  line-height:1;
+  padding:4px 6px;
+  border-radius:999px;
+  color:white;
+  font-weight:bold;
+}
+
+.eventLine{
+  font-size:0.54em;
+  line-height:1.35;
+  margin-top:5px;
+  width:100%;
+  padding-left:6px;
+  border-left:4px solid #ccc;
+  color:#555;
+  word-break:break-word;
+  overflow:hidden;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+}
+
+.calendarCell.today .eventLine{
+  color:white;
+  border-left-color:rgba(255,255,255,0.95);
+}
+
+.moreLine{
+  font-size:0.52em;
+  margin-top:4px;
+  color:#777;
+  font-weight:bold;
+}
+
+.calendarCell.today .moreLine{
+  color:white;
+}
+
+.cat-hospital{ background:#ff7f9d; }
+.cat-shopping{ background:#ffb14a; }
+.cat-medicine{ background:#5aa7ff; }
+.cat-anniversary{ background:#b07cff; }
+.cat-other{ background:#7f96a8; }
+
+.border-hospital{ border-left-color:#ff7f9d; }
+.border-shopping{ border-left-color:#ffb14a; }
+.border-medicine{ border-left-color:#5aa7ff; }
+.border-anniversary{ border-left-color:#b07cff; }
+.border-other{ border-left-color:#7f96a8; }
+
+.miniBtn{
+  min-width:56px;
+  min-height:54px;
+  border:none;
+  border-radius:14px;
+  padding:10px 14px;
+  background:#ffe1ef;
+  color:#444;
+  font-size:1em;
+  cursor:pointer;
+}
+
+body.easyMode .miniBtn{
+  min-width:64px;
+  min-height:60px;
+}
+
+.selectedDateLabel{
+  text-align:center;
+  font-weight:bold;
+  color:#ff6699;
+  margin-bottom:10px;
+  line-height:1.6;
+}
+
+.sectionLabel{
+  font-weight:bold;
+  margin:12px 0 6px 0;
+  color:#666;
+}
+
+.scheduleList{
+  margin-bottom:16px;
+}
+
+.emptySchedule{
+  background:#fafafa;
+  border-radius:18px;
+  padding:14px;
+  text-align:center;
+  color:#888;
+  line-height:1.6;
+}
+
+.scheduleItem{
+  background:#fff7fb;
+  border-radius:18px;
+  padding:14px;
+  margin-bottom:10px;
+  border:2px solid rgba(255,127,176,0.1);
+}
+
+.scheduleItemTop{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+}
+
+.scheduleMeta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+
+.categoryBadge{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:999px;
+  color:white;
+  font-size:0.78em;
+  font-weight:bold;
+}
+
+.timeBadge{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#f1f4f8;
+  color:#555;
+  font-size:0.78em;
+  font-weight:bold;
+}
+
+.scheduleText{
+  margin-top:10px;
+  font-weight:bold;
+  line-height:1.6;
+}
+
+.scheduleMemo{
+  margin-top:8px;
+  color:#666;
+  line-height:1.6;
+  font-size:0.92em;
+  white-space:pre-wrap;
+}
+
+.readOnlyNote{
+  margin-top:8px;
+  color:#8a74c9;
+  font-size:0.86em;
+  line-height:1.6;
+}
+
+.itemActionButtons{
+  display:flex;
+  gap:8px;
+  flex-shrink:0;
+}
+
+.smallBtn{
+  border:none;
+  border-radius:12px;
+  padding:10px 12px;
+  cursor:pointer;
+  font-size:0.8em;
+  white-space:nowrap;
+  min-height:46px;
+}
+
+.editSmallBtn{
+  background:#e8f0ff;
+  color:#41618d;
+}
+
+.deleteSmallBtn{
+  background:#ffe4ec;
+  color:#a44;
+}
+
+.formModeBox{
+  margin-top:8px;
+  margin-bottom:10px;
+  padding:12px 14px;
+  border-radius:16px;
+  background:#fff3f8;
+  color:#a25677;
+  font-weight:bold;
+  line-height:1.6;
+}
+
+.noteBox{
+  background:#fff8dc;
+  color:#7a6a2c;
+  border-radius:18px;
+  padding:12px 14px;
+  line-height:1.7;
+  font-size:0.85em;
+  margin-top:8px;
+}
+
+.footerSpace{
+  height:70px;
+}
+
+@media (max-width:480px){
 
   body{
-    padding:
-    max(env(safe-area-inset-top), 10px)
-    12px
-    max(env(safe-area-inset-bottom), 22px)
-    12px;
-  }
-
-  .container{
-    max-width:100%;
+    padding-left:10px;
+    padding-right:10px;
   }
 
   .card{
-    border-radius:24px;
-    padding:18px;
-    margin-bottom:16px;
+    border-radius:22px;
+    padding:16px;
   }
 
   .title{
-    margin-top:2px;
-    margin-bottom:16px;
+    font-size:1.16em;
   }
 
-  .menuGrid{
+  .time{
+    font-size:1.7em;
+  }
+
+  .calendarCell{
+    min-height:96px;
+    padding:6px 4px 8px 4px;
+  }
+
+  .calendarWeek div{
+    font-size:0.68em;
+  }
+
+  .eventLine{
+    -webkit-line-clamp:1;
+    font-size:0.5em;
+  }
+
+  .miniBadge{
+    font-size:0.44em;
+    padding:4px 5px;
+  }
+
+  .eventCount{
+    font-size:0.48em;
+  }
+
+  .moodGrid{
     grid-template-columns:1fr;
-    gap:10px;
   }
 
-  button{
-    min-height:76px;
-    border-radius:20px;
+  .scheduleItemTop{
+    flex-direction:column;
+    align-items:flex-start;
   }
 
-  textarea,
-  input,
-  select,
-  .selectBox{
-    min-height:70px;
-    border-radius:18px;
+  .itemActionButtons{
+    width:100%;
   }
 
-  textarea{
-    min-height:128px;
+  .smallBtn{
+    flex:1;
   }
-
-}
-
-@media(min-width:900px){
-
-  .container{
-    max-width:900px;
-  }
-
-  .card{
-    padding:26px;
-  }
-
 }
 
 </style>
 </head>
-
 <body>
 
-<div class="container">
-
-<div class="title">
-🌸 こころ日記 🌸
+<div class="card">
+  <div class="title">🌸 DayDreamプラス Life</div>
+  <div class="bigDate" id="date"></div>
+  <div class="time" id="time"></div>
 </div>
 
-<!-- 設定 -->
-
-<button
-class="mainBtn"
-onclick="toggleSettings()">
-
-⚙️ 設定画面
-
-</button>
-
-<div
-id="settings"
-class="card settingPanel">
-
-<div class="sectionTitle">
-⚙️ ユーザー設定
+<div class="card todayAgendaCard">
+  <div class="title">🌟 今日の予定</div>
+  <div class="todayAgendaDate" id="todayAgendaDate"></div>
+  <div class="todayAgendaSummary" id="todayAgendaSummary"></div>
+  <div class="todayAgendaList" id="todayAgendaContent"></div>
 </div>
 
-<input
-id="userName"
-placeholder="名前・あだ名"
-autocomplete="name">
-
-<input
-id="userCity"
-placeholder="住んでいる地域"
-autocomplete="address-level2">
-
-<input
-type="date"
-id="birthday">
-
-<input
-id="hobby"
-placeholder="趣味">
-
-<input
-id="anniversary"
-placeholder="記念日">
-
-<div class="sectionTitle">
-🤖 メッセージ設定
+<div class="card weather">
+  <div class="weatherIcon" id="weatherIcon">📍</div>
+  <div id="weatherText">
+    現在地の天気を取得しています...
+  </div>
+  <button class="btn" onclick="loadWeatherByGPS()">
+    現在地の天気を再取得
+  </button>
+  <div class="noteBox">
+    Android・らくらくホンでは、位置情報の許可をONにしてご利用ください。<br>
+    GPSはHTTPS公開ページで動作します。
+  </div>
 </div>
-
-<select
-id="aiBlendRate"
-class="selectBox">
-
-<option value="1">AI 1%</option>
-<option value="2">AI 2%</option>
-<option value="3">AI 3%</option>
-<option value="4">AI 4%</option>
-<option value="5">AI 5%</option>
-
-</select>
-
-<div class="sectionTitle">
-🚨 緊急連絡先
-</div>
-
-<input
-id="emergency1"
-placeholder="① 名前・電話番号"
-inputmode="text">
-
-<input
-id="emergency2"
-placeholder="② 名前・電話番号"
-inputmode="text">
-
-<input
-id="emergency3"
-placeholder="③ 名前・電話番号"
-inputmode="text">
-
-<input
-id="emergency4"
-placeholder="④ 名前・電話番号"
-inputmode="text">
-
-<input
-id="emergency5"
-placeholder="⑤ 名前・電話番号"
-inputmode="text">
-
-<button
-class="mainBtn"
-onclick="saveSettings()">
-
-💾 保存
-
-</button>
-
-</div>
-
-<!-- 日時 -->
 
 <div class="card">
 
-<div
-id="date"
-class="big">
-</div>
+  <div class="title">📅 カレンダー</div>
 
-<div
-id="time"
-class="time">
-</div>
+  <div class="calendarHeader">
+    <button class="miniBtn" onclick="changeMonth(-1)">←</button>
+    <div class="calendarTitle" id="calendarTitle"></div>
+    <button class="miniBtn" onclick="changeMonth(1)">→</button>
+  </div>
 
-<div
-id="weather"
-class="weatherBox">
+  <div class="calendarWeek">
+    <div>日</div>
+    <div>月</div>
+    <div>火</div>
+    <div>水</div>
+    <div>木</div>
+    <div>金</div>
+    <div>土</div>
+  </div>
 
-☁️ 天気取得中...
+  <div class="calendarGrid" id="calendar"></div>
 
-</div>
-
-<div
-id="weatherUpdate"
-class="small">
-
-最終更新：--
-
-</div>
+  <div class="subText">
+    日付をタップすると、その日の予定を追加・編集・削除できます✨
+  </div>
 
 </div>
-
-<!-- ユーザー入力 -->
-
-<div class="card stickyActionSpace">
-
-<div class="sectionTitle">
-💬 メンバーに話しかける
-</div>
-
-<select
-id="talkMember"
-class="selectBox">
-
-<option value="ランダム">🎲 ランダム</option>
-<option value="🌸 悠真">🌸 悠真</option>
-<option value="🎀 葵">🎀 葵</option>
-<option value="🎸 蓮">🎸 蓮</option>
-<option value="🎤 結衣">🎤 結衣</option>
-<option value="🥁 大地">🥁 大地</option>
-
-</select>
-
-<textarea
-id="userMessage"
-maxlength="120"
-placeholder="メンバーに話しかけてみよう😊"
-enterkeyhint="send"></textarea>
-
-<button
-class="mainBtn"
-onclick="sendUserMessage()">
-
-📩 送信する
-
-</button>
-
-</div>
-
-<!-- メンバー回答欄 -->
 
 <div class="card">
 
-<div class="sectionTitle">
-💌 メンバーからのお返事
-</div>
+  <div class="title">💊 薬チェック</div>
 
-<div
-id="memberReplyArea"
-class="message">
+  <label class="check">
+    <input type="checkbox" id="morning">
+    朝の薬
+  </label>
 
-まだメッセージはありません😊
+  <label class="check">
+    <input type="checkbox" id="noon">
+    昼の薬
+  </label>
 
-</div>
-
-<div
-id="memberReplyTime"
-class="small">
-
-返信時刻：--
-
-</div>
-
-<button
-class="menuBtn"
-onclick="toggleChatHistoryPage()">
-
-📚 会話履歴ページ
-
-</button>
+  <label class="check">
+    <input type="checkbox" id="night">
+    夜の薬
+  </label>
 
 </div>
-
-<!-- 会話履歴ページ -->
-
-<div
-id="chatHistoryPage"
-class="card"
-style="display:none;">
-
-<div class="sectionTitle">
-📚 会話履歴
-</div>
-
-<div
-id="chatHistoryList"
-class="previewBox">
-
-履歴はまだありません😊
-
-</div>
-
-<button
-class="menuBtn"
-onclick="toggleChatHistoryPage()">
-
-閉じる
-
-</button>
-
-</div>
-
-<!-- 今日予定 -->
 
 <div class="card">
 
-<div class="sectionTitle">
-🗓️ 今日の予定
-</div>
+  <div class="title">😊 今日の気分</div>
 
-<div
-id="todaySchedule"
-class="previewBox">
+  <div class="moodGrid">
 
-予定はありません😊
+    <button class="moodBtn" onclick="setMood('😊 元気')">
+      😊 元気
+    </button>
 
-</div>
+    <button class="moodBtn" onclick="setMood('🙂 普通')">
+      🙂 普通
+    </button>
 
-<div class="menuGrid">
+    <button class="moodBtn" onclick="setMood('😢 疲れた')">
+      😢 疲れた
+    </button>
 
-<button
-class="menuBtn"
-onclick="toggleTodayItem('💼 仕事')">
-💼 仕事
-</button>
+    <button class="moodBtn" onclick="setMood('😴 眠い')">
+      😴 眠い
+    </button>
 
-<button
-class="menuBtn"
-onclick="toggleTodayItem('🏥 病院')">
-🏥 病院
-</button>
-
-<button
-class="menuBtn"
-onclick="toggleTodayItem('🛒 買い物')">
-🛒 買い物
-</button>
-
-<button
-class="menuBtn"
-onclick="toggleTodayItem('🎈 遊び')">
-🎈 遊び
-</button>
-
-<button
-class="menuBtn"
-onclick="toggleTodayItem('🎨 趣味')">
-🎨 趣味
-</button>
-
-<button
-class="menuBtn"
-onclick="toggleTodayItem('👥 地域会合')">
-👥 地域会合
-</button>
+  </div>
 
 </div>
-
-</div>
-
-<!-- 明日 -->
 
 <div class="card">
 
-<div class="sectionTitle">
-📅 明日の予定
-</div>
+  <div class="title">🌈 DayDreamメッセージ</div>
 
-<div
-id="tomorrowPreview"
-class="previewBox">
-
-明日の予定はありません😊
+  <div class="member">
+    <div class="message" id="messageArea"></div>
+  </div>
 
 </div>
-
-<div class="menuGrid">
-
-<button
-class="menuBtn"
-onclick="toggleTomorrowItem('💼 仕事')">
-💼 仕事
-</button>
-
-<button
-class="menuBtn"
-onclick="toggleTomorrowItem('🏥 病院')">
-🏥 病院
-</button>
-
-<button
-class="menuBtn"
-onclick="toggleTomorrowItem('🛒 買い物')">
-🛒 買い物
-</button>
-
-<button
-class="menuBtn"
-onclick="toggleTomorrowItem('🎈 遊び')">
-🎈 遊び
-</button>
-
-<button
-class="menuBtn"
-onclick="toggleTomorrowItem('🎨 趣味')">
-🎨 趣味
-</button>
-
-<button
-class="menuBtn"
-onclick="toggleTomorrowItem('👥 地域会合')">
-👥 地域会合
-</button>
-
-</div>
-
-</div>
-
-<!-- DayDream -->
 
 <div class="card">
 
-<div class="sectionTitle">
-💌 DayDreamプラス メッセージ
-</div>
+  <div class="title">🎂 記念日</div>
 
-<div
-id="messageArea"
-class="message">
-
-読み込み中...
+  <div id="anniversaryText">
+    記念日を設定してください✨
+  </div>
 
 </div>
 
-<button
-class="voice"
-onclick="readSchedule()">
-
-🔊 今日の予定を読み上げ
-
+<button class="settings" onclick="openSettings()">
+⚙️
 </button>
 
+<div class="modal" id="modal">
+  <div class="modalContent">
+
+    <div class="title">⚙️ 設定</div>
+
+    <input type="text" id="name" placeholder="名前">
+    <input type="text" id="nickname" placeholder="あだ名">
+    <input type="text" id="city" placeholder="住んでいる地域">
+    <input type="date" id="birthday">
+    <input type="text" id="hobby" placeholder="趣味">
+
+    <input type="text" id="anniversaryName" placeholder="記念日名（例：結婚記念日）">
+    <input type="date" id="anniversaryDate">
+
+    <label class="check switchLine">
+      <input type="checkbox" id="easyMode">
+      かんたん表示（Android・らくらくホン向け）
+    </label>
+
+    <div class="title">🔠 文字サイズ</div>
+
+    <div class="fontButtons">
+      <button class="btn" onclick="setFont(20)">小</button>
+      <button class="btn" onclick="setFont(24)">中</button>
+      <button class="btn" onclick="setFont(28)">大</button>
+      <button class="btn" onclick="setFont(32)">最大</button>
+    </div>
+
+    <button class="btn btnPrimary" onclick="saveSettings()">
+      保存
+    </button>
+
+    <button class="btn btnSub" onclick="closeSettings()">
+      閉じる
+    </button>
+
+  </div>
 </div>
 
-<!-- メモ -->
+<div class="modal" id="scheduleModal">
+  <div class="modalContent">
 
-<div class="card">
+    <div class="title">🗓️ 予定一覧・追加・編集</div>
 
-<div class="sectionTitle">
-✍️ 今日の思い出
+    <div class="selectedDateLabel" id="selectedDateLabel"></div>
+
+    <div class="sectionLabel">この日の予定</div>
+    <div class="scheduleList" id="scheduleList"></div>
+
+    <div class="sectionLabel" id="formSectionTitle">新しい予定を追加</div>
+
+    <div class="formModeBox" id="formModeBox">
+      追加モードです
+    </div>
+
+    <select id="scheduleCategory">
+      <option value="病院">病院</option>
+      <option value="買い物">買い物</option>
+      <option value="薬">薬</option>
+      <option value="その他">その他</option>
+    </select>
+
+    <input type="time" id="scheduleTime">
+
+    <input type="text" id="scheduleTitle" placeholder="予定名（例：内科受診、スーパー、朝の薬）">
+
+    <textarea id="scheduleMemo" placeholder="メモ（任意）"></textarea>
+
+    <button class="btn btnPrimary" id="saveScheduleBtn" onclick="saveScheduleForm()">
+      予定を追加
+    </button>
+
+    <button class="btn btnSub" id="cancelEditBtn" onclick="cancelEditMode()" style="display:none;">
+      編集をやめる
+    </button>
+
+    <button class="btn btnSub" onclick="closeScheduleModal()">
+      閉じる
+    </button>
+
+  </div>
 </div>
 
-<textarea
-id="memo"
-maxlength="50"
-placeholder="50文字以内"></textarea>
-
-<button
-class="mainBtn"
-onclick="saveMemo()">
-
-💾 保存
-
-</button>
-
-<button
-class="menuBtn"
-onclick="toggleMemoHistoryPage()">
-
-📚 思い出履歴ページ
-
-</button>
-
-</div>
-
-<!-- 思い出履歴ページ -->
-
-<div
-id="memoHistoryPage"
-class="card"
-style="display:none;">
-
-<div class="sectionTitle">
-📚 思い出履歴
-</div>
-
-<div
-id="memoHistoryList"
-class="previewBox">
-
-履歴はまだありません😊
-
-</div>
-
-<button
-class="menuBtn"
-onclick="toggleMemoHistoryPage()">
-
-閉じる
-
-</button>
-
-</div>
-
-<!-- お薬 -->
-
-<div class="card">
-
-<div class="sectionTitle">
-💊 お薬チェック
-</div>
-
-<div class="checkArea">
-
-<label>
-<input type="checkbox" id="morning">
-朝
-</label>
-
-<label>
-<input type="checkbox" id="noon">
-昼
-</label>
-
-<label>
-<input type="checkbox" id="night">
-夜
-</label>
-
-</div>
-
-</div>
-
-<!-- 緊急 -->
-
-<div class="card">
-
-<div class="sectionTitle">
-🚨 緊急連絡先
-</div>
-
-<button
-class="emergency"
-onclick="showEmergencyContacts()">
-
-📞 緊急連絡先を見る
-
-</button>
-
-<div
-id="emergencyList"
-class="previewBox"
-style="display:none;">
-
-未設定です😊
-
-</div>
-
-</div>
-
-</div>
+<div class="footerSpace"></div>
 
 <script>
 
-/* 設定 */
+var currentFontSize = 24;
+var calendarDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+var scheduleStorageKey = "calendarSchedulesV4";
+var selectedDateKey = "";
+var editingScheduleId = null;
 
-function toggleSettings(){
+var messages = [
+  "悠真：今日はゆっくりでも大丈夫☺️",
+  "結衣：頑張ってるのちゃんと知ってるよ✨",
+  "蓮：焦らなくて大丈夫！",
+  "葵：笑顔でいこうね🌸",
+  "大地：元気出していこう！",
+  "美琴：あなたは一人じゃないよ🌈"
+];
 
-  settings.classList.toggle(
-    "show"
-  );
+var categoryMeta = {
+  "病院": { className:"cat-hospital", borderClass:"border-hospital" },
+  "買い物": { className:"cat-shopping", borderClass:"border-shopping" },
+  "薬": { className:"cat-medicine", borderClass:"border-medicine" },
+  "記念日": { className:"cat-anniversary", borderClass:"border-anniversary" },
+  "その他": { className:"cat-other", borderClass:"border-other" }
+};
 
+var schedules = loadSchedulesData();
+
+function updateClock(){
+  var now = new Date();
+  var week = ["日","月","火","水","木","金","土"];
+  var reiwa = now.getFullYear() - 2018;
+  var h = now.getHours();
+  var ampm = h >= 12 ? "午後" : "午前";
+  var hh = String(h % 12 || 12);
+  if(hh.length < 2){ hh = "0" + hh; }
+  var mm = String(now.getMinutes());
+  if(mm.length < 2){ mm = "0" + mm; }
+
+  document.getElementById("date").innerHTML =
+    "令和" + reiwa + "年<br>" +
+    (now.getMonth()+1) + "月" +
+    now.getDate() + "日" +
+    "（" + week[now.getDay()] + "曜日）";
+
+  document.getElementById("time").innerHTML =
+    ampm + " " + hh + ":" + mm;
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+function randomMessage(){
+  var index = Math.floor(Math.random() * messages.length);
+  document.getElementById("messageArea").innerHTML = messages[index];
+}
+
+randomMessage();
+
+function setMood(mood){
+  localStorage.setItem("mood", mood);
+  alert("保存しました✨\n" + mood);
+  randomMessage();
+}
+
+function saveChecks(){
+  localStorage.setItem("morning", document.getElementById("morning").checked ? "true" : "false");
+  localStorage.setItem("noon", document.getElementById("noon").checked ? "true" : "false");
+  localStorage.setItem("night", document.getElementById("night").checked ? "true" : "false");
+}
+
+function loadChecks(){
+  document.getElementById("morning").checked = localStorage.getItem("morning") === "true";
+  document.getElementById("noon").checked = localStorage.getItem("noon") === "true";
+  document.getElementById("night").checked = localStorage.getItem("night") === "true";
+}
+
+document.getElementById("morning").addEventListener("change", saveChecks);
+document.getElementById("noon").addEventListener("change", saveChecks);
+document.getElementById("night").addEventListener("change", saveChecks);
+loadChecks();
+
+function openSettings(){
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeSettings(){
+  document.getElementById("modal").style.display = "none";
+}
+
+function applyEasyMode(enabled){
+  if(enabled){
+    document.body.className = "easyMode";
+  }else{
+    document.body.className = "";
+  }
+  document.getElementById("easyMode").checked = enabled;
+}
+
+function isAndroidDevice(){
+  var ua = navigator.userAgent || "";
+  return ua.indexOf("Android") !== -1;
+}
+
+function initializeEasyMode(){
+  var saved = localStorage.getItem("easyMode");
+  if(saved === null){
+    if(isAndroidDevice()){
+      applyEasyMode(true);
+    }else{
+      applyEasyMode(false);
+    }
+  }else{
+    applyEasyMode(saved === "true");
+  }
+}
+
+function refreshAnniversaryText(){
+  var name = localStorage.getItem("anniversaryName") || localStorage.getItem("anniversary") || "";
+  var date = localStorage.getItem("anniversaryDate") || "";
+
+  if(date){
+    var parts = date.split("-");
+    var month = Number(parts[1]);
+    var day = Number(parts[2]);
+    document.getElementById("anniversaryText").innerHTML =
+      "🎉 " + (name || "記念日") + "<br>" +
+      "毎年 " + month + "月" + day + "日";
+    return;
+  }
+
+  if(name){
+    document.getElementById("anniversaryText").innerHTML =
+      "🎉 " + name + "<br>" +
+      "<span style='font-size:0.85em;color:#777;'>日付を設定するとカレンダーに自動表示されます</span>";
+    return;
+  }
+
+  document.getElementById("anniversaryText").innerHTML =
+    "記念日を設定してください✨";
 }
 
 function saveSettings(){
+  var ids = [
+    "name",
+    "nickname",
+    "city",
+    "birthday",
+    "hobby",
+    "anniversaryName",
+    "anniversaryDate"
+  ];
 
-  const data = {
+  var i;
+  for(i=0; i<ids.length; i++){
+    localStorage.setItem(ids[i], document.getElementById(ids[i]).value);
+  }
 
-    name:userName.value,
-    city:userCity.value,
-    birthday:birthday.value,
-    hobby:hobby.value,
-    anniversary:anniversary.value,
-    aiBlendRate:aiBlendRate.value,
+  localStorage.setItem("easyMode", document.getElementById("easyMode").checked ? "true" : "false");
+  applyEasyMode(document.getElementById("easyMode").checked);
 
-    emergency1:emergency1.value,
-    emergency2:emergency2.value,
-    emergency3:emergency3.value,
-    emergency4:emergency4.value,
-    emergency5:emergency5.value
+  refreshAnniversaryText();
+  renderCalendar();
 
-  };
-
-  localStorage.setItem(
-    "kokoroSettings",
-    JSON.stringify(data)
-  );
-
-  alert("保存しました😊");
-
+  alert("保存しました✨");
+  closeSettings();
 }
 
 function loadSettings(){
+  var legacyAnniversary = localStorage.getItem("anniversary") || "";
+  var ids = [
+    "name",
+    "nickname",
+    "city",
+    "birthday",
+    "hobby",
+    "anniversaryName",
+    "anniversaryDate"
+  ];
 
-  const data =
+  var i;
+  for(i=0; i<ids.length; i++){
+    document.getElementById(ids[i]).value = localStorage.getItem(ids[i]) || "";
+  }
 
-  JSON.parse(
+  if(!document.getElementById("anniversaryName").value && legacyAnniversary){
+    document.getElementById("anniversaryName").value = legacyAnniversary;
+  }
 
-    localStorage.getItem(
-      "kokoroSettings"
-    ) || "{}"
-
-  );
-
-  userName.value =
-  data.name || "";
-
-  userCity.value =
-  data.city || "";
-
-  birthday.value =
-  data.birthday || "";
-
-  hobby.value =
-  data.hobby || "";
-
-  anniversary.value =
-  data.anniversary || "";
-
-  aiBlendRate.value =
-  data.aiBlendRate || "3";
-
-  emergency1.value =
-  data.emergency1 || "";
-
-  emergency2.value =
-  data.emergency2 || "";
-
-  emergency3.value =
-  data.emergency3 || "";
-
-  emergency4.value =
-  data.emergency4 || "";
-
-  emergency5.value =
-  data.emergency5 || "";
-
+  initializeEasyMode();
+  refreshAnniversaryText();
 }
 
 loadSettings();
 
-/* 日時 */
-
-function updateDateTime(){
-
-  const now =
-  new Date();
-
-  const week = [
-
-    "日曜日",
-    "月曜日",
-    "火曜日",
-    "水曜日",
-    "木曜日",
-    "金曜日",
-    "土曜日"
-
-  ];
-
-  let hour =
-  now.getHours();
-
-  const minute =
-  String(
-    now.getMinutes()
-  ).padStart(2,"0");
-
-  const ampm =
-  hour >= 12
-  ? "午後"
-  : "午前";
-
-  hour =
-  hour % 12;
-
-  if(hour === 0){
-    hour = 12;
-  }
-
-  date.innerHTML =
-
-  `📅 ${now.getFullYear()}年
-  ${now.getMonth()+1}月
-  ${now.getDate()}日
-  ${week[now.getDay()]}`;
-
-  time.innerHTML =
-  `🕒 ${ampm}${hour}時${minute}分`;
-
+function setFont(size){
+  currentFontSize = size;
+  document.documentElement.style.setProperty("--fontSize", size + "px");
+  localStorage.setItem("fontSize", String(size));
 }
 
-setInterval(
-  updateDateTime,
-  1000
-);
+var savedFont = localStorage.getItem("fontSize");
+if(savedFont){
+  setFont(Number(savedFont));
+}else{
+  setFont(24);
+}
 
-updateDateTime();
+function createId(){
+  return "id-" + (new Date().getTime()) + "-" + Math.floor(Math.random() * 100000);
+}
 
-/* 季節背景 */
+function getCategoryMeta(category){
+  return categoryMeta[category] || categoryMeta["その他"];
+}
 
-function setSeason(){
+function normalizeScheduleItem(item){
+  if(typeof item === "string"){
+    return {
+      id:createId(),
+      category:"その他",
+      time:"",
+      text:item,
+      memo:""
+    };
+  }
 
-  const month =
-  new Date().getMonth()+1;
+  return {
+    id:item.id || createId(),
+    category:item.category || "その他",
+    time:item.time || "",
+    text:item.text || "",
+    memo:item.memo || ""
+  };
+}
 
-  document.body.className="";
+function loadSchedulesData(){
+  var keysToTry = ["calendarSchedulesV4", "calendarSchedulesV3", "calendarSchedulesV2", "calendarSchedules"];
+  var i, raw, parsed, normalized, dateKey, value, arr, j;
 
-  if(month>=3 && month<=5){
+  for(i=0; i<keysToTry.length; i++){
+    try{
+      raw = localStorage.getItem(keysToTry[i]);
 
-    document.body.classList.add(
-      "spring"
-    );
+      if(raw){
+        parsed = JSON.parse(raw);
+        normalized = {};
 
-  }else if(month>=6 && month<=8){
+        for(dateKey in parsed){
+          if(parsed.hasOwnProperty(dateKey)){
+            value = parsed[dateKey];
 
-    document.body.classList.add(
-      "summer"
-    );
+            if(Object.prototype.toString.call(value) === "[object Array]"){
+              arr = [];
+              for(j=0; j<value.length; j++){
+                arr.push(normalizeScheduleItem(value[j]));
+              }
+              arr = filterValidSchedules(arr);
+              if(arr.length > 0){
+                normalized[dateKey] = arr;
+              }
+            }else if(typeof value === "string" && value.replace(/\s/g,"") !== ""){
+              normalized[dateKey] = [normalizeScheduleItem(value)];
+            }
+          }
+        }
 
-  }else if(month>=9 && month<=11){
+        localStorage.setItem(scheduleStorageKey, JSON.stringify(normalized));
+        return normalized;
+      }
+    }catch(e){
+    }
+  }
 
-    document.body.classList.add(
-      "autumn"
-    );
+  return {};
+}
 
+function filterValidSchedules(arr){
+  var result = [];
+  var i;
+  for(i=0; i<arr.length; i++){
+    if(arr[i] && arr[i].text && String(arr[i].text).replace(/\s/g,"") !== ""){
+      result.push(arr[i]);
+    }
+  }
+  return result;
+}
+
+function saveSchedulesData(){
+  localStorage.setItem(scheduleStorageKey, JSON.stringify(schedules));
+}
+
+function getDateKey(year, month, day){
+  var y = String(year);
+  var m = String(month + 1);
+  var d = String(day);
+
+  if(m.length < 2){ m = "0" + m; }
+  if(d.length < 2){ d = "0" + d; }
+
+  return y + "-" + m + "-" + d;
+}
+
+function getAnniversaryEventForDate(dateKey){
+  var anniversaryDate = localStorage.getItem("anniversaryDate") || "";
+  var anniversaryName = localStorage.getItem("anniversaryName") || localStorage.getItem("anniversary") || "";
+
+  if(!anniversaryDate){
+    return null;
+  }
+
+  var parts = anniversaryDate.split("-");
+  if(parts.length !== 3){
+    return null;
+  }
+
+  var month = parts[1];
+  var day = parts[2];
+
+  var dateParts = dateKey.split("-");
+  var targetMonth = dateParts[1];
+  var targetDay = dateParts[2];
+
+  if(month === targetMonth && day === targetDay){
+    return {
+      id:"anniversary-" + month + day,
+      category:"記念日",
+      time:"",
+      text:anniversaryName || "記念日",
+      memo:"毎年くり返し表示される記念日です",
+      isAnniversary:true
+    };
+  }
+
+  return null;
+}
+
+function sortEvents(list){
+  var copied = list.slice(0);
+  copied.sort(function(a,b){
+    if(a.isAnniversary && !b.isAnniversary){ return -1; }
+    if(!a.isAnniversary && b.isAnniversary){ return 1; }
+
+    var timeA = a.time || "99:99";
+    var timeB = b.time || "99:99";
+
+    if(timeA < timeB){ return -1; }
+    if(timeA > timeB){ return 1; }
+    return 0;
+  });
+  return copied;
+}
+
+function getUserSchedules(dateKey){
+  if(Object.prototype.toString.call(schedules[dateKey]) === "[object Array]"){
+    return schedules[dateKey];
+  }
+  return [];
+}
+
+function getEventsForDate(dateKey){
+  var list = [];
+  var anniversaryEvent = getAnniversaryEventForDate(dateKey);
+  var userList = getUserSchedules(dateKey);
+  var i;
+
+  if(anniversaryEvent){
+    list.push(anniversaryEvent);
+  }
+
+  for(i=0; i<userList.length; i++){
+    list.push(userList[i]);
+  }
+
+  return sortEvents(list);
+}
+
+function getTodayDateKey(){
+  var now = new Date();
+  return getDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function renderTodaySchedule(){
+  var now = new Date();
+  var week = ["日","月","火","水","木","金","土"];
+  var todayKey = getTodayDateKey();
+  var events = getEventsForDate(todayKey);
+  var summary = document.getElementById("todayAgendaSummary");
+  var content = document.getElementById("todayAgendaContent");
+  var i, event, meta, item, top, category, time, title, memo;
+
+  document.getElementById("todayAgendaDate").innerHTML =
+    (now.getMonth()+1) + "月" + now.getDate() + "日（" + week[now.getDay()] + "）";
+
+  if(events.length === 0){
+    summary.innerHTML = "";
+    content.innerHTML =
+      "<div class='todayAgendaEmpty'>今日は予定はありません🌷<br>ゆっくり過ごせます</div>";
+    return;
+  }
+
+  summary.innerHTML =
+    "<span class='todayAgendaCount'>今日の予定 " + events.length + "件</span>";
+
+  content.innerHTML = "";
+
+  for(i=0; i<events.length; i++){
+    event = events[i];
+    meta = getCategoryMeta(event.category);
+
+    item = document.createElement("div");
+    item.className = "todayAgendaItem " + meta.borderClass;
+
+    top = document.createElement("div");
+    top.className = "todayAgendaTop";
+
+    category = document.createElement("span");
+    category.className = "categoryBadge " + meta.className;
+    category.appendChild(document.createTextNode(event.category));
+    top.appendChild(category);
+
+    time = document.createElement("span");
+    time.className = "timeBadge";
+    time.appendChild(document.createTextNode(event.time || "終日"));
+    top.appendChild(time);
+
+    item.appendChild(top);
+
+    title = document.createElement("div");
+    title.className = "todayAgendaTitle";
+    title.appendChild(document.createTextNode(event.text));
+    item.appendChild(title);
+
+    if(event.memo){
+      memo = document.createElement("div");
+      memo.className = "todayAgendaMemo";
+      memo.appendChild(document.createTextNode(event.memo));
+      item.appendChild(memo);
+    }
+
+    content.appendChild(item);
+  }
+}
+
+function clearScheduleInputs(){
+  document.getElementById("scheduleCategory").value = "病院";
+  document.getElementById("scheduleTime").value = "";
+  document.getElementById("scheduleTitle").value = "";
+  document.getElementById("scheduleMemo").value = "";
+}
+
+function setFormToAddMode(){
+  editingScheduleId = null;
+  document.getElementById("formSectionTitle").innerHTML = "新しい予定を追加";
+  document.getElementById("formModeBox").innerHTML = "追加モードです";
+  document.getElementById("saveScheduleBtn").innerHTML = "予定を追加";
+  document.getElementById("cancelEditBtn").style.display = "none";
+  clearScheduleInputs();
+}
+
+function setFormToEditMode(item){
+  editingScheduleId = item.id;
+  document.getElementById("formSectionTitle").innerHTML = "予定を編集";
+  document.getElementById("formModeBox").innerHTML = "編集中です。内容を直して「予定を更新」を押してください";
+  document.getElementById("saveScheduleBtn").innerHTML = "予定を更新";
+  document.getElementById("cancelEditBtn").style.display = "block";
+
+  document.getElementById("scheduleCategory").value = item.category || "その他";
+  document.getElementById("scheduleTime").value = item.time || "";
+  document.getElementById("scheduleTitle").value = item.text || "";
+  document.getElementById("scheduleMemo").value = item.memo || "";
+}
+
+function openScheduleModal(dateKey){
+  var parts = dateKey.split("-");
+  selectedDateKey = dateKey;
+
+  document.getElementById("selectedDateLabel").innerHTML =
+    parts[0] + "年" + Number(parts[1]) + "月" + Number(parts[2]) + "日の予定";
+
+  renderScheduleList();
+  setFormToAddMode();
+
+  document.getElementById("scheduleModal").style.display = "flex";
+}
+
+function closeScheduleModal(){
+  document.getElementById("scheduleModal").style.display = "none";
+  setFormToAddMode();
+}
+
+function cancelEditMode(){
+  setFormToAddMode();
+}
+
+function findScheduleById(dateKey, id){
+  var list = getUserSchedules(dateKey);
+  var i;
+  for(i=0; i<list.length; i++){
+    if(list[i].id === id){
+      return list[i];
+    }
+  }
+  return null;
+}
+
+function startEditSchedule(id){
+  var item = findScheduleById(selectedDateKey, id);
+
+  if(!item){
+    alert("編集する予定が見つかりませんでした");
+    return;
+  }
+
+  setFormToEditMode(item);
+}
+
+function deleteScheduleById(dateKey, id){
+  var item = findScheduleById(dateKey, id);
+  var list = getUserSchedules(dateKey);
+  var newList = [];
+  var i;
+  var ok;
+
+  if(!item){
+    return;
+  }
+
+  ok = confirm("「" + item.text + "」を削除しますか？");
+  if(!ok){
+    return;
+  }
+
+  for(i=0; i<list.length; i++){
+    if(list[i].id !== id){
+      newList.push(list[i]);
+    }
+  }
+
+  if(newList.length > 0){
+    schedules[dateKey] = newList;
   }else{
-
-    document.body.classList.add(
-      "winter"
-    );
-
+    delete schedules[dateKey];
   }
 
+  saveSchedulesData();
+  renderScheduleList();
+  renderCalendar();
+
+  if(editingScheduleId === id){
+    setFormToAddMode();
+  }
+
+  alert("予定を削除しました✨");
 }
 
-setSeason();
+function renderScheduleList(){
+  var scheduleList = document.getElementById("scheduleList");
+  var events = getEventsForDate(selectedDateKey);
+  var i, event, meta;
+  var item, top, metaWrap, category, time, actionWrap, editBtn, delBtn, text, memo, note;
 
-/* 天気 */
+  scheduleList.innerHTML = "";
 
-function translateWeather(text){
+  if(events.length === 0){
+    scheduleList.innerHTML =
+      "<div class='emptySchedule'>この日の予定はまだありません</div>";
+    return;
+  }
 
-  const map = {
+  for(i=0; i<events.length; i++){
+    event = events[i];
+    meta = getCategoryMeta(event.category);
 
-    "Sunny":"晴れ ☀️",
-    "Clear":"快晴 ☀️",
-    "Partly cloudy":"くもり時々晴れ ⛅",
-    "Cloudy":"くもり ☁️",
-    "Overcast":"厚いくもり ☁️",
-    "Mist":"霧 🌫️",
-    "Patchy rain nearby":"近くで雨 ☔",
-    "Light rain":"小雨 ☔",
-    "Moderate rain":"雨 ☔",
-    "Heavy rain":"大雨 ☔",
-    "Light snow":"小雪 ❄️",
-    "Heavy snow":"大雪 ❄️"
+    item = document.createElement("div");
+    item.className = "scheduleItem";
 
+    top = document.createElement("div");
+    top.className = "scheduleItemTop";
+
+    metaWrap = document.createElement("div");
+    metaWrap.className = "scheduleMeta";
+
+    category = document.createElement("span");
+    category.className = "categoryBadge " + meta.className;
+    category.appendChild(document.createTextNode(event.category));
+    metaWrap.appendChild(category);
+
+    time = document.createElement("span");
+    time.className = "timeBadge";
+    time.appendChild(document.createTextNode(event.time || "終日"));
+    metaWrap.appendChild(time);
+
+    top.appendChild(metaWrap);
+
+    if(!event.isAnniversary){
+      actionWrap = document.createElement("div");
+      actionWrap.className = "itemActionButtons";
+
+      editBtn = document.createElement("button");
+      editBtn.className = "smallBtn editSmallBtn";
+      editBtn.innerHTML = "編集";
+      editBtn.setAttribute("data-id", event.id);
+      editBtn.onclick = function(){
+        startEditSchedule(this.getAttribute("data-id"));
+      };
+
+      delBtn = document.createElement("button");
+      delBtn.className = "smallBtn deleteSmallBtn";
+      delBtn.innerHTML = "削除";
+      delBtn.setAttribute("data-id", event.id);
+      delBtn.onclick = function(){
+        deleteScheduleById(selectedDateKey, this.getAttribute("data-id"));
+      };
+
+      actionWrap.appendChild(editBtn);
+      actionWrap.appendChild(delBtn);
+      top.appendChild(actionWrap);
+    }
+
+    item.appendChild(top);
+
+    text = document.createElement("div");
+    text.className = "scheduleText";
+    text.appendChild(document.createTextNode(event.text));
+    item.appendChild(text);
+
+    if(event.memo){
+      memo = document.createElement("div");
+      memo.className = "scheduleMemo";
+      memo.appendChild(document.createTextNode(event.memo));
+      item.appendChild(memo);
+    }
+
+    if(event.isAnniversary){
+      note = document.createElement("div");
+      note.className = "readOnlyNote";
+      note.appendChild(document.createTextNode("※ 記念日は設定画面から変更できます"));
+      item.appendChild(note);
+    }
+
+    scheduleList.appendChild(item);
+  }
+}
+
+function saveScheduleForm(){
+  var category = document.getElementById("scheduleCategory").value;
+  var time = document.getElementById("scheduleTime").value;
+  var text = document.getElementById("scheduleTitle").value.replace(/^\s+|\s+$/g,"");
+  var memo = document.getElementById("scheduleMemo").value.replace(/^\s+|\s+$/g,"");
+  var i;
+
+  if(!text){
+    alert("予定名を入力してください");
+    return;
+  }
+
+  if(!schedules[selectedDateKey]){
+    schedules[selectedDateKey] = [];
+  }
+
+  if(editingScheduleId){
+    for(i=0; i<schedules[selectedDateKey].length; i++){
+      if(schedules[selectedDateKey][i].id === editingScheduleId){
+        schedules[selectedDateKey][i].category = category;
+        schedules[selectedDateKey][i].time = time;
+        schedules[selectedDateKey][i].text = text;
+        schedules[selectedDateKey][i].memo = memo;
+      }
+    }
+
+    schedules[selectedDateKey] = sortEvents(schedules[selectedDateKey]);
+    saveSchedulesData();
+    renderScheduleList();
+    renderCalendar();
+    setFormToAddMode();
+
+    alert("予定を更新しました✨");
+    return;
+  }
+
+  schedules[selectedDateKey].push({
+    id:createId(),
+    category:category,
+    time:time,
+    text:text,
+    memo:memo
+  });
+
+  schedules[selectedDateKey] = sortEvents(schedules[selectedDateKey]);
+  saveSchedulesData();
+  renderScheduleList();
+  renderCalendar();
+  setFormToAddMode();
+
+  alert("予定を追加しました✨");
+}
+
+function getUniqueCategories(events, limit){
+  var result = [];
+  var i;
+  for(i=0; i<events.length; i++){
+    if(result.indexOf(events[i].category) === -1){
+      result.push(events[i].category);
+    }
+    if(result.length >= limit){
+      break;
+    }
+  }
+  return result;
+}
+
+function renderCalendar(){
+  var year = calendarDate.getFullYear();
+  var month = calendarDate.getMonth();
+  var firstDay = new Date(year, month, 1).getDay();
+  var lastDate = new Date(year, month + 1, 0).getDate();
+  var today = new Date();
+  var calendar = document.getElementById("calendar");
+  var i, day, dateKey, events, isToday, cell, dateNum, count, badgeRow, uniqueCategories, j, category, meta, badge, line, more, empty;
+
+  document.getElementById("calendarTitle").innerHTML =
+    year + "年 " + (month + 1) + "月";
+
+  calendar.innerHTML = "";
+
+  for(i=0; i<firstDay; i++){
+    empty = document.createElement("div");
+    empty.className = "calendarCell empty";
+    calendar.appendChild(empty);
+  }
+
+  for(day=1; day<=lastDate; day++){
+    dateKey = getDateKey(year, month, day);
+    events = getEventsForDate(dateKey);
+
+    isToday =
+      today.getFullYear() === year &&
+      today.getMonth() === month &&
+      today.getDate() === day;
+
+    cell = document.createElement("div");
+    cell.className = "calendarCell";
+    if(isToday){
+      cell.className += " today";
+    }
+    if(events.length > 0){
+      cell.className += " hasEvent";
+    }
+
+    cell.setAttribute("data-datekey", dateKey);
+    cell.onclick = function(){
+      openScheduleModal(this.getAttribute("data-datekey"));
+    };
+
+    dateNum = document.createElement("div");
+    dateNum.className = "dateNum";
+    dateNum.appendChild(document.createTextNode(day));
+    cell.appendChild(dateNum);
+
+    if(events.length > 0){
+      count = document.createElement("div");
+      count.className = "eventCount";
+      count.appendChild(document.createTextNode(events.length + "件"));
+      cell.appendChild(count);
+
+      badgeRow = document.createElement("div");
+      badgeRow.className = "miniBadgeRow";
+
+      uniqueCategories = getUniqueCategories(events, 3);
+      for(j=0; j<uniqueCategories.length; j++){
+        category = uniqueCategories[j];
+        meta = getCategoryMeta(category);
+        badge = document.createElement("span");
+        badge.className = "miniBadge " + meta.className;
+        badge.appendChild(document.createTextNode(category));
+        badgeRow.appendChild(badge);
+      }
+      cell.appendChild(badgeRow);
+
+      for(j=0; j<events.length && j<2; j++){
+        meta = getCategoryMeta(events[j].category);
+        line = document.createElement("div");
+        line.className = "eventLine " + meta.borderClass;
+        line.appendChild(
+          document.createTextNode(
+            (events[j].time ? events[j].time + " " : "") + events[j].text
+          )
+        );
+        cell.appendChild(line);
+      }
+
+      if(events.length > 2){
+        more = document.createElement("div");
+        more.className = "moreLine";
+        more.appendChild(document.createTextNode("ほか " + (events.length - 2) + "件"));
+        cell.appendChild(more);
+      }
+    }
+
+    calendar.appendChild(cell);
+  }
+
+  renderTodaySchedule();
+}
+
+function changeMonth(step){
+  calendarDate.setMonth(calendarDate.getMonth() + step);
+  renderCalendar();
+}
+
+renderCalendar();
+
+function weatherCodeToJapanese(code){
+  var map = {
+    0: { text:"快晴", icon:"☀️" },
+    1: { text:"晴れ", icon:"🌤️" },
+    2: { text:"晴れ時々くもり", icon:"⛅" },
+    3: { text:"くもり", icon:"☁️" },
+    45: { text:"霧", icon:"🌫️" },
+    48: { text:"霧", icon:"🌫️" },
+    51: { text:"弱い霧雨", icon:"🌦️" },
+    53: { text:"霧雨", icon:"🌦️" },
+    55: { text:"強い霧雨", icon:"🌧️" },
+    56: { text:"弱い着氷性の霧雨", icon:"🌧️" },
+    57: { text:"強い着氷性の霧雨", icon:"🌧️" },
+    61: { text:"弱い雨", icon:"🌦️" },
+    63: { text:"雨", icon:"🌧️" },
+    65: { text:"強い雨", icon:"🌧️" },
+    66: { text:"弱い着氷性の雨", icon:"🌧️" },
+    67: { text:"強い着氷性の雨", icon:"🌧️" },
+    71: { text:"弱い雪", icon:"❄️" },
+    73: { text:"雪", icon:"❄️" },
+    75: { text:"大雪", icon:"❄️" },
+    77: { text:"雪の粒", icon:"❄️" },
+    80: { text:"にわか雨", icon:"🌦️" },
+    81: { text:"やや強いにわか雨", icon:"🌧️" },
+    82: { text:"激しいにわか雨", icon:"⛈️" },
+    85: { text:"にわか雪", icon:"🌨️" },
+    86: { text:"激しいにわか雪", icon:"🌨️" },
+    95: { text:"雷雨", icon:"⛈️" },
+    96: { text:"ひょうを伴う雷雨", icon:"⛈️" },
+    99: { text:"激しい雷雨", icon:"⛈️" }
   };
 
-  return map[text] || text;
-
+  return map[code] || { text:"天気情報取得", icon:"🌈" };
 }
 
-async function getWeather(){
+async function reverseGeocode(lat, lon){
+  try{
+    var url =
+      "https://geocoding-api.open-meteo.com/v1/reverse?latitude=" +
+      lat + "&longitude=" + lon + "&language=ja";
+
+    var res = await fetch(url);
+    var data = await res.json();
+
+    if(data && data.results && data.results.length > 0){
+      var place = data.results[0];
+      var admin1 = place.admin1 || "";
+      var name = place.name || "";
+      return (admin1 + " " + name).replace(/^\s+|\s+$/g,"");
+    }
+  }catch(e){
+  }
+
+  return "現在地";
+}
+
+async function fetchWeather(lat, lon){
+  var weatherText = document.getElementById("weatherText");
+  var weatherIcon = document.getElementById("weatherIcon");
+
+  weatherText.innerHTML = "天気情報を取得しています...";
+  weatherIcon.innerHTML = "📡";
 
   try{
+    var placeName = await reverseGeocode(lat, lon);
 
-    const res =
-    await fetch(
-      "https://wttr.in/?format=j1"
-    );
+    var url =
+      "https://api.open-meteo.com/v1/forecast?latitude=" + lat +
+      "&longitude=" + lon +
+      "&current=temperature_2m,weather_code" +
+      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+      "&timezone=auto&forecast_days=1";
 
-    const data =
-    await res.json();
+    var res = await fetch(url);
+    var data = await res.json();
 
-    const current =
-    data.current_condition[0];
+    var code = data.current.weather_code;
+    var weather = weatherCodeToJapanese(code);
 
-    const today =
-    data.weather[0];
+    var currentTemp = Math.round(data.current.temperature_2m);
+    var maxTemp = Math.round(data.daily.temperature_2m_max[0]);
+    var minTemp = Math.round(data.daily.temperature_2m_min[0]);
+    var rain = Math.round(data.daily.precipitation_probability_max[0] || 0);
 
-    weather.innerHTML = `
+    weatherIcon.innerHTML = weather.icon;
 
-    ⛅ ${
-      translateWeather(
-        current.weatherDesc[0].value
-      )
-    }
+    weatherText.innerHTML =
+      placeName + "<br>" +
+      weather.text + "<br>" +
+      "現在 " + currentTemp + "℃<br>" +
+      "最高" + maxTemp + "℃ / 最低" + minTemp + "℃<br>" +
+      "降水確率" + rain + "%";
 
-    <br><br>
-
-    🌡️ 現在：
-    ${current.temp_C}℃
-
-    <br><br>
-
-    🔥 最高気温：
-    ${today.maxtempC}℃
-
-    <br><br>
-
-    ❄️ 最低気温：
-    ${today.mintempC}℃
-
-    `;
-
-    weatherUpdate.innerHTML =
-    "最終更新：" +
-    new Date().toLocaleTimeString(
-      "ja-JP"
-    );
-
-  }catch(e){
-
-    weather.innerHTML =
-    "⚠️ 天気取得失敗";
-
+  }catch(error){
+    weatherIcon.innerHTML = "⚠️";
+    weatherText.innerHTML =
+      "天気情報の取得に失敗しました。<br>通信状態を確認してもう一度お試しください。";
   }
-
 }
 
-getWeather();
-
-setInterval(
-  getWeather,
-  30 * 60 * 1000
-);
-
-/* 今日予定 */
-
-function showTodaySchedule(){
-
-  const today =
-
-  JSON.parse(
-
-    localStorage.getItem(
-      "todaySchedules"
-    ) || "[]"
-
-  );
-
-  todaySchedule.innerHTML =
-
-  today.length
-
-  ?
-
-  today.map(s =>
-    `・${s}`
-  ).join("<br>")
-
-  :
-
-  "予定はありません😊";
-
-}
-
-function toggleTodayItem(text){
-
-  let schedules =
-
-  JSON.parse(
-
-    localStorage.getItem(
-      "todaySchedules"
-    ) || "[]"
-
-  );
-
-  if(schedules.includes(text)){
-
-    schedules =
-    schedules.filter(
-      s => s !== text
-    );
-
-  }else{
-
-    schedules.push(text);
-
-  }
-
-  localStorage.setItem(
-    "todaySchedules",
-    JSON.stringify(schedules)
-  );
-
-  showTodaySchedule();
-
-}
-
-showTodaySchedule();
-
-/* 明日 */
-
-function showTomorrowPreview(){
-
-  const tomorrow =
-
-  JSON.parse(
-
-    localStorage.getItem(
-      "tomorrowSchedules"
-    ) || "[]"
-
-  );
-
-  tomorrowPreview.innerHTML =
-
-  tomorrow.length
-
-  ?
-
-  tomorrow.map(s =>
-    `・${s}`
-  ).join("<br>")
-
-  :
-
-  "明日の予定はありません😊";
-
-}
-
-function toggleTomorrowItem(text){
-
-  let schedules =
-
-  JSON.parse(
-
-    localStorage.getItem(
-      "tomorrowSchedules"
-    ) || "[]"
-
-  );
-
-  if(schedules.includes(text)){
-
-    schedules =
-    schedules.filter(
-      s => s !== text
-    );
-
-  }else{
-
-    schedules.push(text);
-
-  }
-
-  localStorage.setItem(
-    "tomorrowSchedules",
-    JSON.stringify(schedules)
-  );
-
-  showTomorrowPreview();
-
-}
-
-showTomorrowPreview();
-
-/* メモ */
-
-memo.value =
-localStorage.getItem(
-  "memo"
-) || "";
-
-function escapeHtml(text){
-
-  return String(text)
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#39;");
-
-}
-
-function formatDateTime(date){
-
-  const y = date.getFullYear();
-  const m = String(date.getMonth()+1).padStart(2,"0");
-  const d = String(date.getDate()).padStart(2,"0");
-  const h = String(date.getHours()).padStart(2,"0");
-  const min = String(date.getMinutes()).padStart(2,"0");
-
-  return `${y}/${m}/${d} ${h}:${min}`;
-
-}
-
-function renderMemoHistory(){
-
-  const history =
-
-  JSON.parse(
-
-    localStorage.getItem(
-      "memoHistory"
-    ) || "[]"
-
-  );
-
-  memoHistoryList.innerHTML =
-
-  history.length
-
-  ?
-
-  history.map(item => `
-
-    <div style="
-    background:#fffafc;
-    padding:14px;
-    border-radius:16px;
-    margin-bottom:12px;
-    ">
-
-    <div class="small">
-    🕒 ${item.savedAt}
-    </div>
-
-    <div style="
-    margin-top:8px;
-    line-height:1.8;
-    ">
-    ${escapeHtml(item.text)}
-    </div>
-
-    </div>
-
-  `).join("")
-
-  :
-
-  "履歴はまだありません😊";
-
-}
-
-function toggleMemoHistoryPage(){
-
-  if(
-    memoHistoryPage.style.display === "none"
-    ||
-    memoHistoryPage.style.display === ""
-  ){
-
-    renderMemoHistory();
-
-    memoHistoryPage.style.display =
-    "block";
-
-    memoHistoryPage.scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
-
-  }else{
-
-    memoHistoryPage.style.display =
-    "none";
-
-  }
-
-}
-
-function saveMemo(){
-
-  localStorage.setItem(
-    "memo",
-    memo.value
-  );
-
-  const text =
-  memo.value.trim();
-
-  if(text){
-
-    let history =
-
-    JSON.parse(
-
-      localStorage.getItem(
-        "memoHistory"
-      ) || "[]"
-
-    );
-
-    history.unshift({
-      text:text,
-      savedAt:formatDateTime(
-        new Date()
-      )
-    });
-
-    if(history.length > 100){
-      history = history.slice(0,100);
-    }
-
-    localStorage.setItem(
-      "memoHistory",
-      JSON.stringify(history)
-    );
-
-  }
-
-  renderMemoHistory();
-
-  alert("保存しました😊");
-
-}
-
-/* お薬 */
-
-function saveMedicine(){
-
-  const data = {
-
-    morning:
-    morning.checked,
-
-    noon:
-    noon.checked,
-
-    night:
-    night.checked
-
-  };
-
-  localStorage.setItem(
-    "medicine",
-    JSON.stringify(data)
-  );
-
-}
-
-function loadMedicine(){
-
-  const data =
-
-  JSON.parse(
-
-    localStorage.getItem(
-      "medicine"
-    ) || "{}"
-
-  );
-
-  morning.checked =
-  data.morning || false;
-
-  noon.checked =
-  data.noon || false;
-
-  night.checked =
-  data.night || false;
-
-}
-
-loadMedicine();
-
-document
-.querySelectorAll(
-  "input[type='checkbox']"
-)
-.forEach(el => {
-
-  el.addEventListener(
-    "change",
-    saveMedicine
-  );
-
-});
-
-/* 音声 */
-
-function readSchedule(){
-
-  const schedules =
-
-  JSON.parse(
-
-    localStorage.getItem(
-      "todaySchedules"
-    ) || "[]"
-
-  );
-
-  let text =
-
-  schedules.length
-
-  ?
-
-  "今日の予定を読み上げます。" +
-  schedules.join("。")
-
-  :
-
-  "今日の予定はありません";
-
-  const speech =
-  new SpeechSynthesisUtterance(
-    text
-  );
-
-  speech.lang = "ja-JP";
-
-  speech.rate = 0.9;
-
-  speech.pitch = 1.0;
-
-  speechSynthesis.cancel();
-
-  speechSynthesis.speak(
-    speech
-  );
-
-}
-
-/* 緊急 */
-
-let emergencyOpen = false;
-
-function showEmergencyContacts(){
-
-  const data =
-
-  JSON.parse(
-
-    localStorage.getItem(
-      "kokoroSettings"
-    ) || "{}"
-
-  );
-
-  let html = "";
-
-  for(let i=1;i<=5;i++){
-
-    const value =
-    data["emergency"+i];
-
-    if(value){
-
-      html += `
-
-      <div style="
-      background:#fff4c8;
-      padding:14px;
-      border-radius:16px;
-      margin-bottom:10px;
-      ">
-
-      📞 ${escapeHtml(value)}
-
-      </div>
-
-      `;
-
-    }
-
-  }
-
-  if(html===""){
-
-    html="未設定です😊";
-
-  }
-
-  if(emergencyOpen){
-
-    emergencyList.style.display =
-    "none";
-
-    emergencyOpen = false;
-
-    return;
-
-  }
-
-  emergencyList.innerHTML =
-  html;
-
-  emergencyList.style.display =
-  "block";
-
-  emergencyOpen = true;
-
-}
-
-/* DayDream */
-
-const members = [
-
-"🌸 悠真",
-"🎀 葵",
-"🎸 蓮",
-"🎤 結衣",
-"🥁 大地"
-
-];
-
-const greetings = [
-
-"今日もゆっくりいこう😊",
-"無理しすぎないでね✨",
-"ちゃんと休憩も大事だよ☕",
-"今日も応援してるよ🌈",
-"マイペースで大丈夫🌸",
-"頑張っててえらいよ✨",
-"少しずつで大丈夫😊",
-"いっぱい応援してるよ🎶",
-"焦らなくて大丈夫🌸",
-"今日はいい日になるよ☀️"
-
-];
-
-const timeMessages = [
-
-"朝はゆっくりスタート☀️",
-"お昼も無理しないでね🍙",
-"夜はゆっくり休もう🌙",
-"深夜は暖かくしてね✨",
-"水分補給忘れずに🥤"
-
-];
-
-const seasonMessages = [
-
-"春の空気気持ちいいね🌸",
-"夏バテ気をつけてね☀️",
-"秋の景色綺麗だね🍁",
-"冬は暖かくしてね❄️",
-"今日の空も綺麗だね☁️"
-
-];
-
-const memberStyles = {
-  "🌸 悠真":{
-    catch:"無理しすぎなくて大丈夫だよ😊",
-    name:"悠真"
-  },
-  "🎀 葵":{
-    catch:"今日もかわいく元気にいこうっ✨",
-    name:"葵"
-  },
-  "🎸 蓮":{
-    catch:"肩の力を抜いていこう👍",
-    name:"蓮"
-  },
-  "🎤 結衣":{
-    catch:"ちゃんと見てるよ、えらいね🌸",
-    name:"結衣"
-  },
-  "🥁 大地":{
-    catch:"よし、今日も一歩ずついこう！",
-    name:"大地"
-  }
-};
-
-function randomItem(arr){
-
-  return arr[
-    Math.floor(
-      Math.random()
-      * arr.length
-    )
-  ];
-
-}
-
-function generateMessage(){
-
-  const message = `
-
-  ${randomItem(members)}より💌
-
-  <br><br>
-
-  ${randomItem(greetings)}
-
-  <br><br>
-
-  ${randomItem(timeMessages)}
-
-  <br><br>
-
-  ${randomItem(seasonMessages)}
-
-  `;
-
-  messageArea.innerHTML =
-  message;
-
-}
-
-generateMessage();
-
-setInterval(
-  generateMessage,
-  30000
-);
-
-/* 会話機能 */
-
-function getSettingsData(){
-  return JSON.parse(
-    localStorage.getItem("kokoroSettings") || "{}"
-  );
-}
-
-function getAiBlendRate(){
-  const settings = getSettingsData();
-  const rate = Number(settings.aiBlendRate || 3);
-  return Math.min(5, Math.max(1, rate));
-}
-
-function chooseMember(selected){
-
-  if(
-    selected &&
-    selected !== "ランダム"
-  ){
-    return selected;
-  }
-
-  return randomItem(members);
-
-}
-
-function getUserCallName(){
-
-  const settings =
-  getSettingsData();
-
-  return settings.name
-  ? `${settings.name}さん`
-  : "あなた";
-
-}
-
-function getKeywordReply(member, text){
-
-  const t =
-  (text || "").trim();
-
-  if(!t){
-    return "";
-  }
-
-  if(
-    t.includes("疲") ||
-    t.includes("しんど") ||
-    t.includes("つら") ||
-    t.includes("苦しい")
-  ){
-    return `${member}「今日はがんばりすぎないでね。少し休憩しよう🌿」`;
-  }
-
-  if(
-    t.includes("嬉") ||
-    t.includes("楽") ||
-    t.includes("最高") ||
-    t.includes("よかった")
-  ){
-    return `${member}「それはすごくいいね😊 その気持ち大事にしよう✨」`;
-  }
-
-  if(
-    t.includes("仕事") ||
-    t.includes("学校") ||
-    t.includes("勉強") ||
-    t.includes("バイト")
-  ){
-    return `${member}「ちゃんと向き合っていてえらいよ。終わったらゆっくりしようね☕」`;
-  }
-
-  if(
-    t.includes("眠") ||
-    t.includes("夜") ||
-    t.includes("寝")
-  ){
-    return `${member}「今日はあたたかくして、ゆっくり休もうね🌙」`;
-  }
-
-  if(
-    t.includes("病院") ||
-    t.includes("体調") ||
-    t.includes("薬")
-  ){
-    return `${member}「無理せず、体をいちばん大事にしてね💊」`;
-  }
-
-  if(
-    t.includes("ありがとう") ||
-    t.includes("助かった")
-  ){
-    return `${member}「こちらこそ、話してくれてありがとう🌸」`;
-  }
-
-  if(
-    t.includes("不安") ||
-    t.includes("心配")
-  ){
-    return `${member}「不安なときは、一つずつゆっくりで大丈夫だよ🌷」`;
-  }
-
-  return "";
-
-}
-
-function createBaseReply(member, userText){
-
-  const callName =
-  getUserCallName();
-
-  const keywordReply =
-  getKeywordReply(member, userText);
-
-  const timeLine =
-  randomItem(timeMessages);
-
-  const seasonLine =
-  randomItem(seasonMessages);
-
-  const greetLine =
-  randomItem(greetings);
-
-  const catchLine =
-  memberStyles[member]
-  ? memberStyles[member].catch
-  : "ゆっくりで大丈夫だよ😊";
-
-  if(keywordReply){
-
-    return `
-      ${member}より💌
-      <br><br>
-      ${callName}、メッセージありがとう😊
-      <br><br>
-      ${keywordReply}
-      <br><br>
-      ${timeLine}
-      <br><br>
-      ${catchLine}
-    `;
-
-  }
-
-  return `
-    ${member}より💌
-    <br><br>
-    ${callName}、話しかけてくれてありがとう😊
-    <br><br>
-    「${greetLine}」
-    <br><br>
-    「${timeLine}」
-    <br><br>
-    「${seasonLine}」
-    <br><br>
-    ${catchLine}
-  `;
-
-}
-
-/* 1〜5% AI混合ロジック */
-
-function createPseudoAiLine(member, userText){
-
-  const softIdeas = [
-
-    "そういう気持ちを言葉にできた時点で、もう一歩進めていると思うよ。",
-    "今日のあなたの気持ちは、ちゃんと大切にしていいものだよ。",
-    "急がなくても大丈夫。今のペースにも意味があるからね。",
-    "少しだけ深呼吸して、自分にやさしくしてあげてね。",
-    "どんな日でも、あなたらしさはちゃんと輝いているよ。",
-    "小さな前進でも、それは立派な一歩だよ。",
-    "今ここまで来ていること自体、ちゃんと頑張っている証拠だよ。"
-
-  ];
-
-  return `${member} AIひとこと✨「${randomItem(softIdeas)}」`;
-
-}
-
-async function buildHybridReply(member, userText){
-
-  const baseReply =
-  createBaseReply(member, userText);
-
-  const aiRate =
-  getAiBlendRate() / 100;
-
-  const useAi =
-  Math.random() < aiRate;
-
-  if(!useAi){
-    return baseReply;
-  }
-
-  const aiLine =
-  createPseudoAiLine(member, userText);
-
-  return `
-    ${baseReply}
-    <br><br>
-    <div class="aiBox">
-      ${aiLine}
-    </div>
-  `;
-
-}
-
-function getNowText(){
-  return formatDateTime(
-    new Date()
-  );
-}
-
-function saveChatHistory(userText, member, replyHtml){
-
-  let history =
-  JSON.parse(
-    localStorage.getItem("chatHistory") || "[]"
-  );
-
-  history.unshift({
-    userText:userText,
-    member:member,
-    replyHtml:replyHtml,
-    savedAt:getNowText()
-  });
-
-  if(history.length > 100){
-    history = history.slice(0,100);
-  }
-
-  localStorage.setItem(
-    "chatHistory",
-    JSON.stringify(history)
-  );
-
-}
-
-function renderChatHistory(){
-
-  const history =
-  JSON.parse(
-    localStorage.getItem("chatHistory") || "[]"
-  );
-
-  chatHistoryList.innerHTML =
-  history.length
-  ?
-  history.map(item => `
-    <div class="chatUser">
-      <div class="small">🕒 ${item.savedAt}</div>
-      <div>あなた：${escapeHtml(item.userText)}</div>
-    </div>
-    <div class="chatMember">
-      <div>${item.replyHtml}</div>
-    </div>
-  `).join("")
-  :
-  "履歴はまだありません😊";
-
-}
-
-function toggleChatHistoryPage(){
-
-  if(
-    chatHistoryPage.style.display === "none"
-    ||
-    chatHistoryPage.style.display === ""
-  ){
-
-    renderChatHistory();
-
-    chatHistoryPage.style.display =
-    "block";
-
-    chatHistoryPage.scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
-
-  }else{
-
-    chatHistoryPage.style.display =
-    "none";
-
-  }
-
-}
-
-function saveLatestReply(replyHtml){
-
-  localStorage.setItem(
-    "latestMemberReply",
-    replyHtml
-  );
-
-  localStorage.setItem(
-    "latestMemberReplyTime",
-    getNowText()
-  );
-
-}
-
-function loadLatestReply(){
-
-  const reply =
-  localStorage.getItem(
-    "latestMemberReply"
-  );
-
-  const savedTime =
-  localStorage.getItem(
-    "latestMemberReplyTime"
-  );
-
-  if(reply){
-    memberReplyArea.innerHTML = reply;
-  }
-
-  if(savedTime){
-    memberReplyTime.innerHTML =
-    "返信時刻：" + savedTime;
-  }
-
-}
-
-async function sendUserMessage(){
-
-  const userText =
-  userMessage.value.trim();
-
-  if(!userText){
-    alert("メッセージを入力してください😊");
+function loadWeatherByGPS(){
+  var weatherText = document.getElementById("weatherText");
+  var weatherIcon = document.getElementById("weatherIcon");
+
+  if(!navigator.geolocation){
+    weatherIcon.innerHTML = "⚠️";
+    weatherText.innerHTML = "この端末ではGPSが使えません。";
     return;
   }
 
-  const selected =
-  talkMember.value;
+  if(
+    location.protocol !== "https:" &&
+    location.hostname !== "localhost" &&
+    location.hostname !== "127.0.0.1"
+  ){
+    weatherIcon.innerHTML = "⚠️";
+    weatherText.innerHTML =
+      "GPSはHTTPS環境で動作します。<br>スマホで直接HTMLを開くと位置情報が使えない場合があります。";
+    return;
+  }
 
-  const member =
-  chooseMember(selected);
+  weatherIcon.innerHTML = "📍";
+  weatherText.innerHTML = "現在地を取得しています...";
 
-  memberReplyArea.innerHTML =
-  `<div class="memberThinking">${member} が考え中です…💭</div>`;
+  navigator.geolocation.getCurrentPosition(
+    function(position){
+      var lat = position.coords.latitude;
+      var lon = position.coords.longitude;
 
-  const replyHtml =
-  await buildHybridReply(member, userText);
+      localStorage.setItem("lastLat", String(lat));
+      localStorage.setItem("lastLon", String(lon));
 
-  memberReplyArea.innerHTML =
-  replyHtml;
+      fetchWeather(lat, lon);
+    },
+    function(error){
+      weatherIcon.innerHTML = "⚠️";
 
-  memberReplyTime.innerHTML =
-  "返信時刻：" + getNowText();
+      var msg = "GPSの取得に失敗しました。";
 
-  saveChatHistory(
-    userText,
-    member,
-    replyHtml
-  );
+      if(error.code === error.PERMISSION_DENIED){
+        msg = "位置情報の許可がOFFです。<br>ブラウザの位置情報を許可してください。";
+      }else if(error.code === error.POSITION_UNAVAILABLE){
+        msg = "現在地を取得できませんでした。<br>電波状況をご確認ください。";
+      }else if(error.code === error.TIMEOUT){
+        msg = "位置情報の取得がタイムアウトしました。<br>もう一度お試しください。";
+      }
 
-  saveLatestReply(replyHtml);
+      weatherText.innerHTML = msg;
 
-  userMessage.value = "";
+      var lastLat = localStorage.getItem("lastLat");
+      var lastLon = localStorage.getItem("lastLon");
 
-}
-
-userMessage.addEventListener(
-  "keydown",
-  function(e){
-
-    if(
-      e.key === "Enter" &&
-      !e.shiftKey
-    ){
-      e.preventDefault();
-      sendUserMessage();
+      if(lastLat && lastLon){
+        fetchWeather(lastLat, lastLon);
+      }
+    },
+    {
+      enableHighAccuracy:true,
+      timeout:10000,
+      maximumAge:300000
     }
-
-  }
-);
-
-loadLatestReply();
-
-/* Androidで入力欄が見えやすいよう補助 */
-
-function scrollIntoViewLater(el){
-  setTimeout(()=>{
-    el.scrollIntoView({
-      behavior:"smooth",
-      block:"center"
-    });
-  },250);
-}
-
-[
-  userMessage,
-  memo,
-  userName,
-  userCity,
-  birthday,
-  hobby,
-  anniversary,
-  emergency1,
-  emergency2,
-  emergency3,
-  emergency4,
-  emergency5
-].forEach(el => {
-  if(!el) return;
-  el.addEventListener("focus", function(){
-    scrollIntoViewLater(el);
-  });
-});
-
-/* 振動 */
-
-function vibratePhone(){
-
-  if(navigator.vibrate){
-
-    navigator.vibrate(40);
-
-  }
-
-}
-
-document
-.querySelectorAll("button")
-.forEach(btn=>{
-
-  btn.addEventListener(
-    "click",
-    vibratePhone
   );
+}
 
-});
+loadWeatherByGPS();
 
 </script>
 
