@@ -5,41 +5,38 @@
 
 <meta
 name="viewport"
-content="
-width=device-width,
-initial-scale=1.0,
-viewport-fit=cover,
-maximum-scale=5
-">
+content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+>
 
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffd9ec">
-<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-status-bar-style" content="default">
 
-<title>DayDreamプラス Life</title>
+<title>DayDreamプラス Life 超らくらく版</title>
 
 <style>
 
 :root{
-  --bg1:#fff5fb;
+  --bg1:#fff6fb;
   --bg2:#eef7ff;
   --card:#ffffff;
-  --text:#444;
+  --text:#2f2f2f;
   --accent:#ff7fb0;
-  --shadow:0 8px 24px rgba(0,0,0,0.08);
-  --fontSize:24px;
-}
-
-html{
-  -webkit-text-size-adjust:100%;
-  text-size-adjust:100%;
+  --sub:#6b7c95;
+  --shadow:0 6px 18px rgba(0,0,0,0.08);
+  --fontSize:30px;
+  --radius:26px;
+  --btnRadius:22px;
 }
 
 *{
   box-sizing:border-box;
   -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  width:100%;
+  overflow-x:hidden;
 }
 
 body{
@@ -49,107 +46,143 @@ body{
   BlinkMacSystemFont,
   "Hiragino Sans",
   "Yu Gothic",
-  "Meiryo",
   sans-serif;
-  background:
-  linear-gradient(
-  180deg,
-  var(--bg1),
-  var(--bg2)
-  );
+  background:linear-gradient(180deg,var(--bg1),var(--bg2));
   color:var(--text);
   min-height:100vh;
-  padding:
-  env(safe-area-inset-top)
-  14px
-  calc(110px + env(safe-area-inset-bottom))
-  14px;
   font-size:var(--fontSize);
-  line-height:1.6;
-  transition:0.3s;
-  touch-action:manipulation;
-}
-
-body.easyMode{
-  font-size:30px;
+  line-height:1.8;
+  padding:
+    env(safe-area-inset-top)
+    14px
+    calc(120px + env(safe-area-inset-bottom))
+    14px;
 }
 
 .card{
   background:var(--card);
-  border-radius:26px;
-  padding:18px;
+  border-radius:var(--radius);
+  padding:20px 16px;
   margin-bottom:18px;
   box-shadow:var(--shadow);
 }
 
-body.easyMode .card{
-  border-radius:30px;
-  padding:20px;
-}
-
 .title{
-  font-size:1.28em;
+  font-size:1.2em;
   font-weight:bold;
   text-align:center;
-  margin-bottom:10px;
+  margin-bottom:14px;
+  line-height:1.6;
 }
 
 .subText{
   text-align:center;
-  color:#777;
-  font-size:0.88em;
-  margin-top:8px;
-  line-height:1.7;
+  color:#666;
+  font-size:0.9em;
+  line-height:1.8;
+  margin-top:10px;
 }
 
 .bigDate{
-  font-size:1.1em;
+  font-size:1.08em;
   font-weight:bold;
   text-align:center;
-  line-height:1.7;
+  line-height:1.8;
 }
 
 .time{
-  font-size:2em;
-  text-align:center;
+  font-size:1.95em;
   font-weight:bold;
   color:var(--accent);
-  line-height:1.25;
+  text-align:center;
+  line-height:1.4;
+}
+
+.btn{
+  width:100%;
+  min-height:72px;
+  border:none;
+  border-radius:var(--btnRadius);
+  padding:18px 16px;
+  font-size:1em;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:12px;
+  line-height:1.5;
+}
+
+.btn:active{
+  transform:scale(0.98);
+}
+
+.btnPrimary{
+  background:#ffd8e9;
+  color:#7a3d57;
+}
+
+.btnSub{
+  background:#eef4ff;
+  color:#4e6284;
+}
+
+.btnSoft{
+  background:#fff2f8;
+  color:#7d5670;
+}
+
+.btnDanger{
+  background:#ffe5e5;
+  color:#a24d4d;
+}
+
+.bigRoundBtn{
+  width:100%;
+  min-height:78px;
+  border:none;
+  border-radius:24px;
+  padding:18px 14px;
+  font-size:1em;
+  font-weight:bold;
+  background:#eef4ff;
+  color:#445a78;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+.bigRoundBtn:active{
+  transform:scale(0.98);
 }
 
 .todayAgendaCard{
   background:linear-gradient(180deg,#fff0f7,#ffffff);
-  border:2px solid #ffc0da;
-  box-shadow:0 10px 24px rgba(255,127,176,0.16);
+  border:2px solid #ffc7de;
 }
 
 .todayAgendaDate{
   text-align:center;
   color:#b45c83;
   font-weight:bold;
-  margin-bottom:12px;
-  line-height:1.6;
+  margin-bottom:10px;
+  line-height:1.7;
 }
 
 .todayAgendaSummary{
   text-align:center;
-  margin-bottom:14px;
+  margin-bottom:12px;
 }
 
 .todayAgendaCount{
   display:inline-block;
-  padding:8px 14px;
+  padding:10px 18px;
   border-radius:999px;
   background:#ff7fb0;
-  color:white;
+  color:#fff;
   font-weight:bold;
   font-size:0.9em;
 }
 
 .todayAgendaList{
-  display:flex;
-  flex-direction:column;
-  gap:12px;
+  display:block;
 }
 
 .todayAgendaEmpty{
@@ -157,16 +190,17 @@ body.easyMode .card{
   border-radius:22px;
   padding:20px;
   text-align:center;
-  color:#888;
-  line-height:1.8;
+  color:#777;
+  line-height:1.9;
   box-shadow:0 4px 12px rgba(0,0,0,0.05);
 }
 
 .todayAgendaItem{
   background:#fff;
-  border-radius:22px;
+  border-radius:20px;
   padding:16px;
-  box-shadow:0 5px 14px rgba(0,0,0,0.06);
+  margin-bottom:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.05);
   border-left:8px solid #ccc;
 }
 
@@ -181,116 +215,84 @@ body.easyMode .card{
 .todayAgendaTitle{
   font-size:1em;
   font-weight:bold;
-  line-height:1.6;
-  color:#444;
+  line-height:1.8;
 }
 
 .todayAgendaMemo{
   margin-top:8px;
   color:#666;
-  line-height:1.7;
+  line-height:1.8;
   font-size:0.9em;
   white-space:pre-wrap;
 }
 
 .weather{
   text-align:center;
-  line-height:1.8;
+  line-height:1.9;
 }
 
 .weatherIcon{
   font-size:2.1em;
 }
 
-.btn{
-  width:100%;
-  min-height:58px;
-  border:none;
-  border-radius:18px;
-  padding:14px 16px;
-  margin-top:10px;
-  font-size:1em;
-  background:#ffe1ef;
-  color:#444;
-  cursor:pointer;
-  touch-action:manipulation;
-}
-
-body.easyMode .btn{
-  min-height:66px;
-  border-radius:20px;
-  padding:18px 16px;
-}
-
-.btn:active{
-  transform:scale(0.98);
-}
-
-.btnPrimary{
-  background:#ffd4e6;
-  color:#7a3d57;
-  font-weight:bold;
-}
-
-.btnSub{
-  background:#eef4ff;
-  color:#50627c;
-}
-
 .check{
   display:flex;
   align-items:center;
   gap:12px;
-  margin:12px 0;
-  line-height:1.6;
-}
-
-.switchLine{
-  background:#fff7fb;
-  border-radius:18px;
-  padding:12px 14px;
+  margin:16px 0;
+  line-height:1.8;
 }
 
 input[type="checkbox"]{
-  width:30px;
-  height:30px;
+  width:38px;
+  height:38px;
   flex-shrink:0;
 }
 
-body.easyMode input[type="checkbox"]{
-  width:36px;
-  height:36px;
+input,select,textarea{
+  width:100%;
+  min-height:66px;
+  padding:18px 16px;
+  margin-top:10px;
+  margin-bottom:16px;
+  border-radius:18px;
+  border:1px solid #ddd;
+  font-size:1em;
+  font-family:inherit;
+  background:#fff;
+}
+
+textarea{
+  min-height:140px;
+  resize:vertical;
 }
 
 .moodGrid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
+  display:block;
 }
 
 .moodBtn{
-  min-height:64px;
+  width:100%;
+  min-height:72px;
   border:none;
-  border-radius:20px;
-  padding:16px;
+  border-radius:22px;
+  padding:18px 16px;
   font-size:1em;
+  font-weight:bold;
   background:#eef4ff;
+  color:#425b7a;
+  margin-bottom:10px;
   cursor:pointer;
 }
 
-body.easyMode .moodBtn{
-  min-height:72px;
-  border-radius:22px;
-}
-
 .message{
-  line-height:1.8;
+  line-height:1.9;
   font-weight:bold;
   color:#ff6699;
 }
 
 .member{
-  margin-top:14px;
+  margin-top:12px;
   padding:14px;
   border-radius:18px;
   background:#fff7fb;
@@ -298,24 +300,18 @@ body.easyMode .moodBtn{
 
 .settings{
   position:fixed;
+  right:16px;
   bottom:18px;
-  right:18px;
-  width:78px;
-  height:78px;
-  border-radius:50%;
+  width:88px;
+  height:88px;
   border:none;
+  border-radius:50%;
   background:var(--accent);
-  color:white;
-  font-size:30px;
+  color:#fff;
+  font-size:32px;
   box-shadow:var(--shadow);
   cursor:pointer;
-  z-index:20;
-}
-
-body.easyMode .settings{
-  width:86px;
-  height:86px;
-  font-size:34px;
+  z-index:60;
 }
 
 .modal{
@@ -334,41 +330,13 @@ body.easyMode .settings{
   max-width:760px;
   max-height:88vh;
   overflow:auto;
-  background:white;
-  border-radius:28px;
-  padding:20px;
-}
-
-input,select,textarea{
-  width:100%;
-  min-height:58px;
-  padding:14px 16px;
-  margin-top:10px;
-  margin-bottom:16px;
-  border-radius:16px;
-  border:1px solid #ddd;
-  font-size:18px;
-  font-family:inherit;
-  background:white;
-}
-
-body.easyMode input,
-body.easyMode select,
-body.easyMode textarea{
-  min-height:66px;
-  font-size:20px;
-  border-radius:18px;
-}
-
-textarea{
-  min-height:110px;
-  resize:vertical;
+  background:#fff;
+  border-radius:24px;
+  padding:18px;
 }
 
 .fontButtons{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
+  display:block;
 }
 
 .calendarHeader{
@@ -376,51 +344,60 @@ textarea{
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  margin-bottom:12px;
+  margin-bottom:14px;
 }
 
 .calendarTitle{
-  font-weight:bold;
-  text-align:center;
   flex:1;
+  text-align:center;
+  font-weight:bold;
+  line-height:1.6;
 }
 
-.calendarWeek,
-.calendarGrid{
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:8px;
+.miniBtn{
+  border:none;
+  border-radius:16px;
+  min-width:72px;
+  min-height:58px;
+  padding:12px 14px;
+  background:#ffe1ef;
+  color:#444;
+  font-size:0.92em;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.calendarWeek{
+  display:flex;
+  gap:4px;
+  margin-bottom:8px;
 }
 
 .calendarWeek div{
+  width:14.285%;
   text-align:center;
-  font-weight:bold;
   color:#888;
-  padding:8px 0;
-  font-size:0.78em;
+  font-weight:bold;
+  font-size:0.72em;
+  line-height:1.4;
+  padding:6px 0;
+}
+
+.calendarGrid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
 }
 
 .calendarCell{
+  width:calc((100% - 24px) / 7);
+  min-height:92px;
   background:#fff7fb;
-  border-radius:18px;
-  min-height:110px;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  justify-content:flex-start;
-  box-shadow:0 2px 8px rgba(0,0,0,0.04);
-  padding:8px 6px 10px 6px;
+  border-radius:16px;
+  padding:6px 5px 8px 5px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.04);
   cursor:pointer;
-  transition:0.2s;
   overflow:hidden;
-}
-
-body.easyMode .calendarCell{
-  min-height:120px;
-}
-
-.calendarCell:active{
-  transform:scale(0.98);
 }
 
 .calendarCell.empty{
@@ -431,34 +408,33 @@ body.easyMode .calendarCell{
 
 .calendarCell.today{
   background:linear-gradient(180deg,#ff7fb0,#ff96bf);
-  color:white;
+  color:#fff;
   font-weight:bold;
 }
 
 .calendarCell.hasEvent{
-  background:linear-gradient(180deg,#fff0f7,#ffe1ee);
+  background:linear-gradient(180deg,#fff0f7,#ffe5f0);
   border:2px solid #ff9dc4;
-  box-shadow:0 8px 18px rgba(255,127,176,0.18);
 }
 
 .calendarCell.today.hasEvent{
   background:linear-gradient(180deg,#ff5d9a,#ff89b7);
   border:2px solid rgba(255,255,255,0.95);
-  box-shadow:0 10px 22px rgba(255,105,155,0.34);
 }
 
 .dateNum{
-  align-self:flex-end;
+  text-align:right;
   font-weight:bold;
-  font-size:0.9em;
+  font-size:0.8em;
+  line-height:1.2;
 }
 
 .eventCount{
-  align-self:flex-start;
+  display:inline-block;
   margin-top:4px;
-  font-size:0.52em;
+  font-size:0.48em;
   line-height:1;
-  padding:4px 8px;
+  padding:4px 7px;
   border-radius:999px;
   background:#fff;
   color:#ff6699;
@@ -466,56 +442,38 @@ body.easyMode .calendarCell{
 }
 
 .calendarCell.today .eventCount{
-  background:rgba(255,255,255,0.2);
-  color:white;
+  background:rgba(255,255,255,0.22);
+  color:#fff;
   border:1px solid rgba(255,255,255,0.45);
 }
 
-.miniBadgeRow{
-  display:flex;
-  flex-wrap:wrap;
-  gap:4px;
-  margin-top:6px;
-}
-
-.miniBadge{
-  font-size:0.48em;
-  line-height:1;
-  padding:4px 6px;
-  border-radius:999px;
-  color:white;
-  font-weight:bold;
-}
-
 .eventLine{
-  font-size:0.54em;
+  font-size:0.48em;
   line-height:1.35;
   margin-top:5px;
   width:100%;
-  padding-left:6px;
+  padding-left:5px;
   border-left:4px solid #ccc;
   color:#555;
   word-break:break-word;
+  max-height:2.8em;
   overflow:hidden;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
 }
 
 .calendarCell.today .eventLine{
-  color:white;
+  color:#fff;
   border-left-color:rgba(255,255,255,0.95);
 }
 
 .moreLine{
-  font-size:0.52em;
+  font-size:0.46em;
   margin-top:4px;
   color:#777;
   font-weight:bold;
 }
 
 .calendarCell.today .moreLine{
-  color:white;
+  color:#fff;
 }
 
 .cat-hospital{ background:#ff7f9d; }
@@ -530,35 +488,18 @@ body.easyMode .calendarCell{
 .border-anniversary{ border-left-color:#b07cff; }
 .border-other{ border-left-color:#7f96a8; }
 
-.miniBtn{
-  min-width:56px;
-  min-height:54px;
-  border:none;
-  border-radius:14px;
-  padding:10px 14px;
-  background:#ffe1ef;
-  color:#444;
-  font-size:1em;
-  cursor:pointer;
-}
-
-body.easyMode .miniBtn{
-  min-width:64px;
-  min-height:60px;
-}
-
 .selectedDateLabel{
   text-align:center;
   font-weight:bold;
   color:#ff6699;
   margin-bottom:10px;
-  line-height:1.6;
+  line-height:1.7;
 }
 
 .sectionLabel{
   font-weight:bold;
-  margin:12px 0 6px 0;
   color:#666;
+  margin:12px 0 8px 0;
 }
 
 .scheduleList{
@@ -571,7 +512,7 @@ body.easyMode .miniBtn{
   padding:14px;
   text-align:center;
   color:#888;
-  line-height:1.6;
+  line-height:1.8;
 }
 
 .scheduleItem{
@@ -579,35 +520,28 @@ body.easyMode .miniBtn{
   border-radius:18px;
   padding:14px;
   margin-bottom:10px;
-  border:2px solid rgba(255,127,176,0.1);
-}
-
-.scheduleItemTop{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:10px;
+  border:2px solid rgba(255,127,176,0.12);
 }
 
 .scheduleMeta{
   display:flex;
   flex-wrap:wrap;
   gap:8px;
-  align-items:center;
+  margin-bottom:8px;
 }
 
 .categoryBadge{
   display:inline-block;
-  padding:6px 10px;
+  padding:8px 12px;
   border-radius:999px;
-  color:white;
+  color:#fff;
   font-size:0.78em;
   font-weight:bold;
 }
 
 .timeBadge{
   display:inline-block;
-  padding:6px 10px;
+  padding:8px 12px;
   border-radius:999px;
   background:#f1f4f8;
   color:#555;
@@ -616,16 +550,16 @@ body.easyMode .miniBtn{
 }
 
 .scheduleText{
-  margin-top:10px;
+  margin-top:8px;
   font-weight:bold;
-  line-height:1.6;
+  line-height:1.8;
 }
 
 .scheduleMemo{
   margin-top:8px;
   color:#666;
-  line-height:1.6;
-  font-size:0.92em;
+  line-height:1.8;
+  font-size:0.9em;
   white-space:pre-wrap;
 }
 
@@ -633,23 +567,24 @@ body.easyMode .miniBtn{
   margin-top:8px;
   color:#8a74c9;
   font-size:0.86em;
-  line-height:1.6;
+  line-height:1.7;
 }
 
 .itemActionButtons{
   display:flex;
+  flex-wrap:wrap;
   gap:8px;
-  flex-shrink:0;
+  margin-top:10px;
 }
 
 .smallBtn{
   border:none;
-  border-radius:12px;
-  padding:10px 12px;
+  border-radius:14px;
+  padding:12px 14px;
+  min-height:50px;
   cursor:pointer;
-  font-size:0.8em;
-  white-space:nowrap;
-  min-height:46px;
+  font-size:0.86em;
+  font-weight:bold;
 }
 
 .editSmallBtn{
@@ -670,81 +605,109 @@ body.easyMode .miniBtn{
   background:#fff3f8;
   color:#a25677;
   font-weight:bold;
-  line-height:1.6;
+  line-height:1.7;
 }
 
-.noteBox{
-  background:#fff8dc;
-  color:#7a6a2c;
-  border-radius:18px;
-  padding:12px 14px;
+.quizCard{
+  background:linear-gradient(180deg,#f7f7ff,#ffffff);
+  border:2px solid #cfd6ff;
+}
+
+.quizStatus{
+  text-align:center;
+  color:#6a72b8;
+  font-weight:bold;
+  margin-bottom:12px;
+  line-height:1.8;
+}
+
+.quizQuestion{
+  font-size:1.02em;
+  font-weight:bold;
+  line-height:1.8;
+  margin-bottom:14px;
+  text-align:center;
+}
+
+.quizChoices{
+  display:block;
+}
+
+.quizChoiceBtn{
+  width:100%;
+  min-height:72px;
+  border:none;
+  border-radius:22px;
+  padding:18px 16px;
+  background:#eef1ff;
+  color:#394b74;
+  font-size:1em;
+  font-weight:bold;
+  cursor:pointer;
+  text-align:left;
   line-height:1.7;
-  font-size:0.85em;
-  margin-top:8px;
+  margin-bottom:10px;
+}
+
+.quizChoiceBtn.correct{
+  background:#dff6e8;
+  color:#236847;
+}
+
+.quizChoiceBtn.wrong{
+  background:#ffe5ea;
+  color:#a44;
+}
+
+.quizResult{
+  min-height:2.2em;
+  margin-top:14px;
+  text-align:center;
+  font-weight:bold;
+  line-height:1.8;
+}
+
+.quizSource{
+  text-align:center;
+  color:#777;
+  font-size:0.8em;
+  margin-top:10px;
+  line-height:1.7;
+  word-break:break-all;
+}
+
+.quickMenu{
+  display:block;
+}
+
+.quickMenu .btn{
+  margin-top:10px;
+}
+
+.topNotice{
+  text-align:center;
+  color:#6d6d6d;
+  font-size:0.88em;
+  line-height:1.8;
 }
 
 .footerSpace{
-  height:70px;
+  height:80px;
 }
 
-@media (max-width:480px){
-
-  body{
-    padding-left:10px;
-    padding-right:10px;
-  }
-
-  .card{
-    border-radius:22px;
-    padding:16px;
-  }
-
-  .title{
-    font-size:1.16em;
-  }
-
-  .time{
-    font-size:1.7em;
+@media (max-width:600px){
+  :root{
+    --fontSize:28px;
   }
 
   .calendarCell{
-    min-height:96px;
-    padding:6px 4px 8px 4px;
+    min-height:84px;
   }
 
-  .calendarWeek div{
-    font-size:0.68em;
-  }
-
-  .eventLine{
-    -webkit-line-clamp:1;
-    font-size:0.5em;
-  }
-
-  .miniBadge{
-    font-size:0.44em;
-    padding:4px 5px;
-  }
-
-  .eventCount{
-    font-size:0.48em;
-  }
-
-  .moodGrid{
-    grid-template-columns:1fr;
-  }
-
-  .scheduleItemTop{
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  .itemActionButtons{
-    width:100%;
-  }
-
-  .smallBtn{
-    flex:1;
+  .settings{
+    width:82px;
+    height:82px;
+    font-size:30px;
   }
 }
 
@@ -753,34 +716,56 @@ body.easyMode .miniBtn{
 <body>
 
 <div class="card">
-  <div class="title">🌸 DayDreamプラス Life</div>
+  <div class="title">🌸 DayDreamプラス Life 超らくらく版</div>
   <div class="bigDate" id="date"></div>
   <div class="time" id="time"></div>
+  <div class="topNotice">
+    文字が小さい時は右下の⚙️から大きくできます
+  </div>
 </div>
 
-<div class="card todayAgendaCard">
+<div class="card">
+  <div class="title">⚡ かんたんメニュー</div>
+  <div class="quickMenu">
+    <button class="btn btnPrimary" onclick="scrollToCard('weatherCard')">☀️ 天気を見る</button>
+    <button class="btn btnPrimary" onclick="scrollToCard('quizCard')">🇯🇵 日本クイズ</button>
+    <button class="btn btnPrimary" onclick="scrollToCard('calendarCard')">📅 予定を見る</button>
+    <button class="btn btnPrimary" onclick="scrollToCard('medicineCard')">💊 薬チェック</button>
+  </div>
+</div>
+
+<div class="card todayAgendaCard" id="todayAgendaCard">
   <div class="title">🌟 今日の予定</div>
   <div class="todayAgendaDate" id="todayAgendaDate"></div>
   <div class="todayAgendaSummary" id="todayAgendaSummary"></div>
   <div class="todayAgendaList" id="todayAgendaContent"></div>
 </div>
 
-<div class="card weather">
+<div class="card weather" id="weatherCard">
+  <div class="title">☀️ 今日の天気</div>
   <div class="weatherIcon" id="weatherIcon">📍</div>
-  <div id="weatherText">
-    現在地の天気を取得しています...
-  </div>
-  <button class="btn" onclick="loadWeatherByGPS()">
+  <div id="weatherText">現在地の天気を取得しています...</div>
+  <button class="btn btnSub" onclick="loadWeatherByGPS()">
     現在地の天気を再取得
   </button>
-  <div class="noteBox">
-    Android・らくらくホンでは、位置情報の許可をONにしてご利用ください。<br>
-    GPSはHTTPS公開ページで動作します。
-  </div>
 </div>
 
-<div class="card">
+<div class="card quizCard" id="quizCard">
+  <div class="title">🇯🇵 日本の国クイズ</div>
+  <div class="quizStatus" id="quizStatus">インターネットから日本データを取得します...</div>
+  <div class="quizQuestion" id="quizQuestion">読み込み中です...</div>
+  <div class="quizChoices" id="quizChoices"></div>
+  <div class="quizResult" id="quizResult"></div>
+  <button class="btn btnPrimary" id="nextQuizBtn" onclick="nextJapanQuiz()" style="display:none;">
+    次の問題へ
+  </button>
+  <button class="btn btnSub" onclick="loadJapanQuiz()">
+    日本クイズを再取得
+  </button>
+  <div class="quizSource" id="quizSource"></div>
+</div>
 
+<div class="card" id="calendarCard">
   <div class="title">📅 カレンダー</div>
 
   <div class="calendarHeader">
@@ -802,13 +787,11 @@ body.easyMode .miniBtn{
   <div class="calendarGrid" id="calendar"></div>
 
   <div class="subText">
-    日付をタップすると、その日の予定を追加・編集・削除できます✨
+    日付を押すと、その日の予定を追加・編集・削除できます
   </div>
-
 </div>
 
-<div class="card">
-
+<div class="card" id="medicineCard">
   <div class="title">💊 薬チェック</div>
 
   <label class="check">
@@ -826,57 +809,40 @@ body.easyMode .miniBtn{
     夜の薬
   </label>
 
+  <button class="btn btnSoft" onclick="resetMedicineChecks()">
+    薬チェックを全部もどす
+  </button>
 </div>
 
 <div class="card">
-
   <div class="title">😊 今日の気分</div>
 
   <div class="moodGrid">
-
-    <button class="moodBtn" onclick="setMood('😊 元気')">
-      😊 元気
-    </button>
-
-    <button class="moodBtn" onclick="setMood('🙂 普通')">
-      🙂 普通
-    </button>
-
-    <button class="moodBtn" onclick="setMood('😢 疲れた')">
-      😢 疲れた
-    </button>
-
-    <button class="moodBtn" onclick="setMood('😴 眠い')">
-      😴 眠い
-    </button>
-
+    <button class="moodBtn" onclick="setMood('😊 元気')">😊 元気</button>
+    <button class="moodBtn" onclick="setMood('🙂 普通')">🙂 普通</button>
+    <button class="moodBtn" onclick="setMood('😢 疲れた')">😢 疲れた</button>
+    <button class="moodBtn" onclick="setMood('😴 眠い')">😴 眠い</button>
   </div>
 
+  <div class="subText" id="moodText">まだ気分は保存されていません</div>
 </div>
 
 <div class="card">
-
   <div class="title">🌈 DayDreamメッセージ</div>
-
   <div class="member">
     <div class="message" id="messageArea"></div>
   </div>
-
+  <button class="btn btnSoft" onclick="randomMessage()">
+    メッセージを変える
+  </button>
 </div>
 
 <div class="card">
-
   <div class="title">🎂 記念日</div>
-
-  <div id="anniversaryText">
-    記念日を設定してください✨
-  </div>
-
+  <div id="anniversaryText">記念日を設定してください✨</div>
 </div>
 
-<button class="settings" onclick="openSettings()">
-⚙️
-</button>
+<button class="settings" onclick="openSettings()">⚙️</button>
 
 <div class="modal" id="modal">
   <div class="modalContent">
@@ -892,28 +858,17 @@ body.easyMode .miniBtn{
     <input type="text" id="anniversaryName" placeholder="記念日名（例：結婚記念日）">
     <input type="date" id="anniversaryDate">
 
-    <label class="check switchLine">
-      <input type="checkbox" id="easyMode">
-      かんたん表示（Android・らくらくホン向け）
-    </label>
-
     <div class="title">🔠 文字サイズ</div>
 
     <div class="fontButtons">
-      <button class="btn" onclick="setFont(20)">小</button>
-      <button class="btn" onclick="setFont(24)">中</button>
-      <button class="btn" onclick="setFont(28)">大</button>
-      <button class="btn" onclick="setFont(32)">最大</button>
+      <button class="btn btnSub" onclick="setFont(26)">少し小さめ</button>
+      <button class="btn btnSub" onclick="setFont(30)">標準</button>
+      <button class="btn btnSub" onclick="setFont(34)">大</button>
+      <button class="btn btnSub" onclick="setFont(40)">最大</button>
     </div>
 
-    <button class="btn btnPrimary" onclick="saveSettings()">
-      保存
-    </button>
-
-    <button class="btn btnSub" onclick="closeSettings()">
-      閉じる
-    </button>
-
+    <button class="btn btnPrimary" onclick="saveSettings()">保存</button>
+    <button class="btn btnSub" onclick="closeSettings()">閉じる</button>
   </div>
 </div>
 
@@ -929,9 +884,7 @@ body.easyMode .miniBtn{
 
     <div class="sectionLabel" id="formSectionTitle">新しい予定を追加</div>
 
-    <div class="formModeBox" id="formModeBox">
-      追加モードです
-    </div>
+    <div class="formModeBox" id="formModeBox">追加モードです</div>
 
     <select id="scheduleCategory">
       <option value="病院">病院</option>
@@ -946,17 +899,9 @@ body.easyMode .miniBtn{
 
     <textarea id="scheduleMemo" placeholder="メモ（任意）"></textarea>
 
-    <button class="btn btnPrimary" id="saveScheduleBtn" onclick="saveScheduleForm()">
-      予定を追加
-    </button>
-
-    <button class="btn btnSub" id="cancelEditBtn" onclick="cancelEditMode()" style="display:none;">
-      編集をやめる
-    </button>
-
-    <button class="btn btnSub" onclick="closeScheduleModal()">
-      閉じる
-    </button>
+    <button class="btn btnPrimary" id="saveScheduleBtn" onclick="saveScheduleForm()">予定を追加</button>
+    <button class="btn btnSub" id="cancelEditBtn" onclick="cancelEditMode()" style="display:none;">編集をやめる</button>
+    <button class="btn btnSub" onclick="closeScheduleModal()">閉じる</button>
 
   </div>
 </div>
@@ -965,11 +910,44 @@ body.easyMode .miniBtn{
 
 <script>
 
-var currentFontSize = 24;
-var calendarDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-var scheduleStorageKey = "calendarSchedulesV4";
-var selectedDateKey = "";
-var editingScheduleId = null;
+function pad2(num){
+  num = String(num);
+  if(num.length < 2){
+    return "0" + num;
+  }
+  return num;
+}
+
+function scrollToCard(id){
+  var el = document.getElementById(id);
+  if(!el){ return; }
+  try{
+    el.scrollIntoView({ behavior:"smooth", block:"start" });
+  }catch(e){
+    el.scrollIntoView(true);
+  }
+}
+
+function updateClock(){
+  var now = new Date();
+  var week = ["日","月","火","水","木","金","土"];
+  var reiwa = now.getFullYear() - 2018;
+  var h = now.getHours();
+  var ampm = h >= 12 ? "午後" : "午前";
+  var hh = pad2(h % 12 || 12);
+  var mm = pad2(now.getMinutes());
+
+  document.getElementById("date").innerHTML =
+    "令和" + reiwa + "年<br>" +
+    (now.getMonth()+1) + "月" +
+    now.getDate() + "日" +
+    "（" + week[now.getDay()] + "曜日）";
+
+  document.getElementById("time").innerHTML = ampm + " " + hh + ":" + mm;
+}
+
+setInterval(updateClock,1000);
+updateClock();
 
 var messages = [
   "悠真：今日はゆっくりでも大丈夫☺️",
@@ -980,69 +958,58 @@ var messages = [
   "美琴：あなたは一人じゃないよ🌈"
 ];
 
-var categoryMeta = {
-  "病院": { className:"cat-hospital", borderClass:"border-hospital" },
-  "買い物": { className:"cat-shopping", borderClass:"border-shopping" },
-  "薬": { className:"cat-medicine", borderClass:"border-medicine" },
-  "記念日": { className:"cat-anniversary", borderClass:"border-anniversary" },
-  "その他": { className:"cat-other", borderClass:"border-other" }
-};
-
-var schedules = loadSchedulesData();
-
-function updateClock(){
-  var now = new Date();
-  var week = ["日","月","火","水","木","金","土"];
-  var reiwa = now.getFullYear() - 2018;
-  var h = now.getHours();
-  var ampm = h >= 12 ? "午後" : "午前";
-  var hh = String(h % 12 || 12);
-  if(hh.length < 2){ hh = "0" + hh; }
-  var mm = String(now.getMinutes());
-  if(mm.length < 2){ mm = "0" + mm; }
-
-  document.getElementById("date").innerHTML =
-    "令和" + reiwa + "年<br>" +
-    (now.getMonth()+1) + "月" +
-    now.getDate() + "日" +
-    "（" + week[now.getDay()] + "曜日）";
-
-  document.getElementById("time").innerHTML =
-    ampm + " " + hh + ":" + mm;
-}
-
-setInterval(updateClock,1000);
-updateClock();
-
 function randomMessage(){
-  var index = Math.floor(Math.random() * messages.length);
-  document.getElementById("messageArea").innerHTML = messages[index];
+  var msg = messages[Math.floor(Math.random()*messages.length)];
+  document.getElementById("messageArea").innerHTML = msg;
 }
-
 randomMessage();
 
 function setMood(mood){
   localStorage.setItem("mood", mood);
-  alert("保存しました✨\n" + mood);
+  document.getElementById("moodText").innerHTML = "保存した気分： " + mood;
+  alert("気分を保存しました✨");
   randomMessage();
 }
 
-function saveChecks(){
-  localStorage.setItem("morning", document.getElementById("morning").checked ? "true" : "false");
-  localStorage.setItem("noon", document.getElementById("noon").checked ? "true" : "false");
-  localStorage.setItem("night", document.getElementById("night").checked ? "true" : "false");
+function loadMood(){
+  var mood = localStorage.getItem("mood") || "";
+  if(mood){
+    document.getElementById("moodText").innerHTML = "保存した気分： " + mood;
+  }else{
+    document.getElementById("moodText").innerHTML = "まだ気分は保存されていません";
+  }
 }
+loadMood();
+
+function saveChecks(){
+  localStorage.setItem("morning", document.getElementById("morning").checked);
+  localStorage.setItem("noon", document.getElementById("noon").checked);
+  localStorage.setItem("night", document.getElementById("night").checked);
+}
+
+function bindCheck(id){
+  document.getElementById(id).addEventListener("change", saveChecks);
+}
+bindCheck("morning");
+bindCheck("noon");
+bindCheck("night");
 
 function loadChecks(){
-  document.getElementById("morning").checked = localStorage.getItem("morning") === "true";
-  document.getElementById("noon").checked = localStorage.getItem("noon") === "true";
-  document.getElementById("night").checked = localStorage.getItem("night") === "true";
+  var ids = ["morning","noon","night"];
+  var i;
+  for(i=0;i<ids.length;i++){
+    document.getElementById(ids[i]).checked = localStorage.getItem(ids[i]) === "true";
+  }
 }
-
-document.getElementById("morning").addEventListener("change", saveChecks);
-document.getElementById("noon").addEventListener("change", saveChecks);
-document.getElementById("night").addEventListener("change", saveChecks);
 loadChecks();
+
+function resetMedicineChecks(){
+  document.getElementById("morning").checked = false;
+  document.getElementById("noon").checked = false;
+  document.getElementById("night").checked = false;
+  saveChecks();
+  alert("薬チェックをもどしました");
+}
 
 function openSettings(){
   document.getElementById("modal").style.display = "flex";
@@ -1050,33 +1017,6 @@ function openSettings(){
 
 function closeSettings(){
   document.getElementById("modal").style.display = "none";
-}
-
-function applyEasyMode(enabled){
-  if(enabled){
-    document.body.className = "easyMode";
-  }else{
-    document.body.className = "";
-  }
-  document.getElementById("easyMode").checked = enabled;
-}
-
-function isAndroidDevice(){
-  var ua = navigator.userAgent || "";
-  return ua.indexOf("Android") !== -1;
-}
-
-function initializeEasyMode(){
-  var saved = localStorage.getItem("easyMode");
-  if(saved === null){
-    if(isAndroidDevice()){
-      applyEasyMode(true);
-    }else{
-      applyEasyMode(false);
-    }
-  }else{
-    applyEasyMode(saved === "true");
-  }
 }
 
 function refreshAnniversaryText(){
@@ -1087,6 +1027,7 @@ function refreshAnniversaryText(){
     var parts = date.split("-");
     var month = Number(parts[1]);
     var day = Number(parts[2]);
+
     document.getElementById("anniversaryText").innerHTML =
       "🎉 " + (name || "記念日") + "<br>" +
       "毎年 " + month + "月" + day + "日";
@@ -1100,8 +1041,7 @@ function refreshAnniversaryText(){
     return;
   }
 
-  document.getElementById("anniversaryText").innerHTML =
-    "記念日を設定してください✨";
+  document.getElementById("anniversaryText").innerHTML = "記念日を設定してください✨";
 }
 
 function saveSettings(){
@@ -1116,22 +1056,17 @@ function saveSettings(){
   ];
 
   var i;
-  for(i=0; i<ids.length; i++){
+  for(i=0;i<ids.length;i++){
     localStorage.setItem(ids[i], document.getElementById(ids[i]).value);
   }
 
-  localStorage.setItem("easyMode", document.getElementById("easyMode").checked ? "true" : "false");
-  applyEasyMode(document.getElementById("easyMode").checked);
-
   refreshAnniversaryText();
   renderCalendar();
-
   alert("保存しました✨");
   closeSettings();
 }
 
 function loadSettings(){
-  var legacyAnniversary = localStorage.getItem("anniversary") || "";
   var ids = [
     "name",
     "nickname",
@@ -1143,35 +1078,43 @@ function loadSettings(){
   ];
 
   var i;
-  for(i=0; i<ids.length; i++){
+  for(i=0;i<ids.length;i++){
     document.getElementById(ids[i]).value = localStorage.getItem(ids[i]) || "";
   }
 
-  if(!document.getElementById("anniversaryName").value && legacyAnniversary){
-    document.getElementById("anniversaryName").value = legacyAnniversary;
+  if(!document.getElementById("anniversaryName").value && localStorage.getItem("anniversary")){
+    document.getElementById("anniversaryName").value = localStorage.getItem("anniversary");
   }
 
-  initializeEasyMode();
   refreshAnniversaryText();
 }
-
 loadSettings();
 
 function setFont(size){
-  currentFontSize = size;
   document.documentElement.style.setProperty("--fontSize", size + "px");
-  localStorage.setItem("fontSize", String(size));
+  localStorage.setItem("fontSize", size);
 }
 
 var savedFont = localStorage.getItem("fontSize");
 if(savedFont){
-  setFont(Number(savedFont));
-}else{
-  setFont(24);
+  setFont(savedFont);
 }
 
+var calendarDate = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+var scheduleStorageKey = "calendarSchedulesV3";
+var selectedDateKey = "";
+var editingScheduleId = null;
+
+var categoryMeta = {
+  "病院": { className:"cat-hospital", borderClass:"border-hospital" },
+  "買い物": { className:"cat-shopping", borderClass:"border-shopping" },
+  "薬": { className:"cat-medicine", borderClass:"border-medicine" },
+  "記念日": { className:"cat-anniversary", borderClass:"border-anniversary" },
+  "その他": { className:"cat-other", borderClass:"border-other" }
+};
+
 function createId(){
-  return "id-" + (new Date().getTime()) + "-" + Math.floor(Math.random() * 100000);
+  return "id-" + new Date().getTime().toString(36) + Math.random().toString(36).slice(2,8);
 }
 
 function getCategoryMeta(category){
@@ -1199,31 +1142,31 @@ function normalizeScheduleItem(item){
 }
 
 function loadSchedulesData(){
-  var keysToTry = ["calendarSchedulesV4", "calendarSchedulesV3", "calendarSchedulesV2", "calendarSchedules"];
-  var i, raw, parsed, normalized, dateKey, value, arr, j;
+  var keysToTry = ["calendarSchedulesV3","calendarSchedulesV2","calendarSchedules"];
+  var i;
 
-  for(i=0; i<keysToTry.length; i++){
+  for(i=0;i<keysToTry.length;i++){
     try{
-      raw = localStorage.getItem(keysToTry[i]);
-
+      var raw = localStorage.getItem(keysToTry[i]);
       if(raw){
-        parsed = JSON.parse(raw);
-        normalized = {};
+        var parsed = JSON.parse(raw);
+        var normalized = {};
+        var dateKey;
 
         for(dateKey in parsed){
           if(parsed.hasOwnProperty(dateKey)){
-            value = parsed[dateKey];
+            var value = parsed[dateKey];
+            var j;
 
             if(Object.prototype.toString.call(value) === "[object Array]"){
-              arr = [];
-              for(j=0; j<value.length; j++){
-                arr.push(normalizeScheduleItem(value[j]));
+              normalized[dateKey] = [];
+              for(j=0;j<value.length;j++){
+                var v = normalizeScheduleItem(value[j]);
+                if(v.text && v.text.trim()){
+                  normalized[dateKey].push(v);
+                }
               }
-              arr = filterValidSchedules(arr);
-              if(arr.length > 0){
-                normalized[dateKey] = arr;
-              }
-            }else if(typeof value === "string" && value.replace(/\s/g,"") !== ""){
+            }else if(typeof value === "string" && value.trim()){
               normalized[dateKey] = [normalizeScheduleItem(value)];
             }
           }
@@ -1232,37 +1175,20 @@ function loadSchedulesData(){
         localStorage.setItem(scheduleStorageKey, JSON.stringify(normalized));
         return normalized;
       }
-    }catch(e){
-    }
+    }catch(e){}
   }
 
   return {};
 }
 
-function filterValidSchedules(arr){
-  var result = [];
-  var i;
-  for(i=0; i<arr.length; i++){
-    if(arr[i] && arr[i].text && String(arr[i].text).replace(/\s/g,"") !== ""){
-      result.push(arr[i]);
-    }
-  }
-  return result;
-}
+var schedules = loadSchedulesData();
 
 function saveSchedulesData(){
   localStorage.setItem(scheduleStorageKey, JSON.stringify(schedules));
 }
 
 function getDateKey(year, month, day){
-  var y = String(year);
-  var m = String(month + 1);
-  var d = String(day);
-
-  if(m.length < 2){ m = "0" + m; }
-  if(d.length < 2){ d = "0" + d; }
-
-  return y + "-" + m + "-" + d;
+  return year + "-" + pad2(month + 1) + "-" + pad2(day);
 }
 
 function getAnniversaryEventForDate(dateKey){
@@ -1278,16 +1204,10 @@ function getAnniversaryEventForDate(dateKey){
     return null;
   }
 
-  var month = parts[1];
-  var day = parts[2];
-
   var dateParts = dateKey.split("-");
-  var targetMonth = dateParts[1];
-  var targetDay = dateParts[2];
-
-  if(month === targetMonth && day === targetDay){
+  if(parts[1] === dateParts[1] && parts[2] === dateParts[2]){
     return {
-      id:"anniversary-" + month + day,
+      id:"anniversary-" + parts[1] + parts[2],
       category:"記念日",
       time:"",
       text:anniversaryName || "記念日",
@@ -1300,8 +1220,9 @@ function getAnniversaryEventForDate(dateKey){
 }
 
 function sortEvents(list){
-  var copied = list.slice(0);
-  copied.sort(function(a,b){
+  var copy = list.slice();
+
+  copy.sort(function(a,b){
     if(a.isAnniversary && !b.isAnniversary){ return -1; }
     if(!a.isAnniversary && b.isAnniversary){ return 1; }
 
@@ -1312,7 +1233,8 @@ function sortEvents(list){
     if(timeA > timeB){ return 1; }
     return 0;
   });
-  return copied;
+
+  return copy;
 }
 
 function getUserSchedules(dateKey){
@@ -1324,15 +1246,15 @@ function getUserSchedules(dateKey){
 
 function getEventsForDate(dateKey){
   var list = [];
-  var anniversaryEvent = getAnniversaryEventForDate(dateKey);
+  var ann = getAnniversaryEventForDate(dateKey);
   var userList = getUserSchedules(dateKey);
   var i;
 
-  if(anniversaryEvent){
-    list.push(anniversaryEvent);
+  if(ann){
+    list.push(ann);
   }
 
-  for(i=0; i<userList.length; i++){
+  for(i=0;i<userList.length;i++){
     list.push(userList[i]);
   }
 
@@ -1349,56 +1271,54 @@ function renderTodaySchedule(){
   var week = ["日","月","火","水","木","金","土"];
   var todayKey = getTodayDateKey();
   var events = getEventsForDate(todayKey);
-  var summary = document.getElementById("todayAgendaSummary");
-  var content = document.getElementById("todayAgendaContent");
-  var i, event, meta, item, top, category, time, title, memo;
 
   document.getElementById("todayAgendaDate").innerHTML =
     (now.getMonth()+1) + "月" + now.getDate() + "日（" + week[now.getDay()] + "）";
 
+  var summary = document.getElementById("todayAgendaSummary");
+  var content = document.getElementById("todayAgendaContent");
+
   if(events.length === 0){
     summary.innerHTML = "";
-    content.innerHTML =
-      "<div class='todayAgendaEmpty'>今日は予定はありません🌷<br>ゆっくり過ごせます</div>";
+    content.innerHTML = "<div class='todayAgendaEmpty'>今日は予定はありません🌷<br>ゆっくり過ごせます</div>";
     return;
   }
 
-  summary.innerHTML =
-    "<span class='todayAgendaCount'>今日の予定 " + events.length + "件</span>";
-
+  summary.innerHTML = "<span class='todayAgendaCount'>今日の予定 " + events.length + "件</span>";
   content.innerHTML = "";
 
-  for(i=0; i<events.length; i++){
-    event = events[i];
-    meta = getCategoryMeta(event.category);
+  var i;
+  for(i=0;i<events.length;i++){
+    var event = events[i];
+    var meta = getCategoryMeta(event.category);
 
-    item = document.createElement("div");
+    var item = document.createElement("div");
     item.className = "todayAgendaItem " + meta.borderClass;
 
-    top = document.createElement("div");
+    var top = document.createElement("div");
     top.className = "todayAgendaTop";
 
-    category = document.createElement("span");
+    var category = document.createElement("span");
     category.className = "categoryBadge " + meta.className;
-    category.appendChild(document.createTextNode(event.category));
+    category.textContent = event.category;
     top.appendChild(category);
 
-    time = document.createElement("span");
+    var time = document.createElement("span");
     time.className = "timeBadge";
-    time.appendChild(document.createTextNode(event.time || "終日"));
+    time.textContent = event.time || "終日";
     top.appendChild(time);
 
     item.appendChild(top);
 
-    title = document.createElement("div");
+    var title = document.createElement("div");
     title.className = "todayAgendaTitle";
-    title.appendChild(document.createTextNode(event.text));
+    title.textContent = event.text;
     item.appendChild(title);
 
     if(event.memo){
-      memo = document.createElement("div");
+      var memo = document.createElement("div");
       memo.className = "todayAgendaMemo";
-      memo.appendChild(document.createTextNode(event.memo));
+      memo.textContent = event.memo;
       item.appendChild(memo);
     }
 
@@ -1415,18 +1335,18 @@ function clearScheduleInputs(){
 
 function setFormToAddMode(){
   editingScheduleId = null;
-  document.getElementById("formSectionTitle").innerHTML = "新しい予定を追加";
-  document.getElementById("formModeBox").innerHTML = "追加モードです";
-  document.getElementById("saveScheduleBtn").innerHTML = "予定を追加";
+  document.getElementById("formSectionTitle").textContent = "新しい予定を追加";
+  document.getElementById("formModeBox").textContent = "追加モードです";
+  document.getElementById("saveScheduleBtn").textContent = "予定を追加";
   document.getElementById("cancelEditBtn").style.display = "none";
   clearScheduleInputs();
 }
 
 function setFormToEditMode(item){
   editingScheduleId = item.id;
-  document.getElementById("formSectionTitle").innerHTML = "予定を編集";
-  document.getElementById("formModeBox").innerHTML = "編集中です。内容を直して「予定を更新」を押してください";
-  document.getElementById("saveScheduleBtn").innerHTML = "予定を更新";
+  document.getElementById("formSectionTitle").textContent = "予定を編集";
+  document.getElementById("formModeBox").textContent = "編集中です。内容を直して「予定を更新」を押してください";
+  document.getElementById("saveScheduleBtn").textContent = "予定を更新";
   document.getElementById("cancelEditBtn").style.display = "block";
 
   document.getElementById("scheduleCategory").value = item.category || "その他";
@@ -1436,15 +1356,14 @@ function setFormToEditMode(item){
 }
 
 function openScheduleModal(dateKey){
-  var parts = dateKey.split("-");
   selectedDateKey = dateKey;
+  var arr = dateKey.split("-");
 
   document.getElementById("selectedDateLabel").innerHTML =
-    parts[0] + "年" + Number(parts[1]) + "月" + Number(parts[2]) + "日の予定";
+    arr[0] + "年" + Number(arr[1]) + "月" + Number(arr[2]) + "日の予定";
 
   renderScheduleList();
   setFormToAddMode();
-
   document.getElementById("scheduleModal").style.display = "flex";
 }
 
@@ -1460,7 +1379,7 @@ function cancelEditMode(){
 function findScheduleById(dateKey, id){
   var list = getUserSchedules(dateKey);
   var i;
-  for(i=0; i<list.length; i++){
+  for(i=0;i<list.length;i++){
     if(list[i].id === id){
       return list[i];
     }
@@ -1481,28 +1400,27 @@ function startEditSchedule(id){
 
 function deleteScheduleById(dateKey, id){
   var item = findScheduleById(dateKey, id);
-  var list = getUserSchedules(dateKey);
-  var newList = [];
-  var i;
-  var ok;
-
   if(!item){
     return;
   }
 
-  ok = confirm("「" + item.text + "」を削除しますか？");
+  var ok = confirm("「" + item.text + "」を削除しますか？");
   if(!ok){
     return;
   }
 
-  for(i=0; i<list.length; i++){
-    if(list[i].id !== id){
-      newList.push(list[i]);
+  var oldList = getUserSchedules(dateKey);
+  var list = [];
+  var i;
+
+  for(i=0;i<oldList.length;i++){
+    if(oldList[i].id !== id){
+      list.push(oldList[i]);
     }
   }
 
-  if(newList.length > 0){
-    schedules[dateKey] = newList;
+  if(list.length){
+    schedules[dateKey] = list;
   }else{
     delete schedules[dateKey];
   }
@@ -1521,86 +1439,78 @@ function deleteScheduleById(dateKey, id){
 function renderScheduleList(){
   var scheduleList = document.getElementById("scheduleList");
   var events = getEventsForDate(selectedDateKey);
-  var i, event, meta;
-  var item, top, metaWrap, category, time, actionWrap, editBtn, delBtn, text, memo, note;
-
   scheduleList.innerHTML = "";
 
-  if(events.length === 0){
-    scheduleList.innerHTML =
-      "<div class='emptySchedule'>この日の予定はまだありません</div>";
+  if(!events.length){
+    scheduleList.innerHTML = "<div class='emptySchedule'>この日の予定はまだありません</div>";
     return;
   }
 
-  for(i=0; i<events.length; i++){
-    event = events[i];
-    meta = getCategoryMeta(event.category);
+  var i;
+  for(i=0;i<events.length;i++){
+    var event = events[i];
+    var meta = getCategoryMeta(event.category);
 
-    item = document.createElement("div");
+    var item = document.createElement("div");
     item.className = "scheduleItem";
 
-    top = document.createElement("div");
-    top.className = "scheduleItemTop";
-
-    metaWrap = document.createElement("div");
+    var metaWrap = document.createElement("div");
     metaWrap.className = "scheduleMeta";
 
-    category = document.createElement("span");
+    var category = document.createElement("span");
     category.className = "categoryBadge " + meta.className;
-    category.appendChild(document.createTextNode(event.category));
+    category.textContent = event.category;
     metaWrap.appendChild(category);
 
-    time = document.createElement("span");
+    var time = document.createElement("span");
     time.className = "timeBadge";
-    time.appendChild(document.createTextNode(event.time || "終日"));
+    time.textContent = event.time || "終日";
     metaWrap.appendChild(time);
 
-    top.appendChild(metaWrap);
+    item.appendChild(metaWrap);
 
-    if(!event.isAnniversary){
-      actionWrap = document.createElement("div");
-      actionWrap.className = "itemActionButtons";
-
-      editBtn = document.createElement("button");
-      editBtn.className = "smallBtn editSmallBtn";
-      editBtn.innerHTML = "編集";
-      editBtn.setAttribute("data-id", event.id);
-      editBtn.onclick = function(){
-        startEditSchedule(this.getAttribute("data-id"));
-      };
-
-      delBtn = document.createElement("button");
-      delBtn.className = "smallBtn deleteSmallBtn";
-      delBtn.innerHTML = "削除";
-      delBtn.setAttribute("data-id", event.id);
-      delBtn.onclick = function(){
-        deleteScheduleById(selectedDateKey, this.getAttribute("data-id"));
-      };
-
-      actionWrap.appendChild(editBtn);
-      actionWrap.appendChild(delBtn);
-      top.appendChild(actionWrap);
-    }
-
-    item.appendChild(top);
-
-    text = document.createElement("div");
+    var text = document.createElement("div");
     text.className = "scheduleText";
-    text.appendChild(document.createTextNode(event.text));
+    text.textContent = event.text;
     item.appendChild(text);
 
     if(event.memo){
-      memo = document.createElement("div");
+      var memo = document.createElement("div");
       memo.className = "scheduleMemo";
-      memo.appendChild(document.createTextNode(event.memo));
+      memo.textContent = event.memo;
       item.appendChild(memo);
     }
 
     if(event.isAnniversary){
-      note = document.createElement("div");
+      var note = document.createElement("div");
       note.className = "readOnlyNote";
-      note.appendChild(document.createTextNode("※ 記念日は設定画面から変更できます"));
+      note.textContent = "※ 記念日は設定画面から変更できます";
       item.appendChild(note);
+    }else{
+      var actionWrap = document.createElement("div");
+      actionWrap.className = "itemActionButtons";
+
+      var editBtn = document.createElement("button");
+      editBtn.className = "smallBtn editSmallBtn";
+      editBtn.textContent = "編集";
+      editBtn.onclick = (function(id){
+        return function(){
+          startEditSchedule(id);
+        };
+      })(event.id);
+
+      var delBtn = document.createElement("button");
+      delBtn.className = "smallBtn deleteSmallBtn";
+      delBtn.textContent = "削除";
+      delBtn.onclick = (function(id){
+        return function(){
+          deleteScheduleById(selectedDateKey, id);
+        };
+      })(event.id);
+
+      actionWrap.appendChild(editBtn);
+      actionWrap.appendChild(delBtn);
+      item.appendChild(actionWrap);
     }
 
     scheduleList.appendChild(item);
@@ -1610,9 +1520,8 @@ function renderScheduleList(){
 function saveScheduleForm(){
   var category = document.getElementById("scheduleCategory").value;
   var time = document.getElementById("scheduleTime").value;
-  var text = document.getElementById("scheduleTitle").value.replace(/^\s+|\s+$/g,"");
-  var memo = document.getElementById("scheduleMemo").value.replace(/^\s+|\s+$/g,"");
-  var i;
+  var text = document.getElementById("scheduleTitle").value.trim();
+  var memo = document.getElementById("scheduleMemo").value.trim();
 
   if(!text){
     alert("予定名を入力してください");
@@ -1624,12 +1533,16 @@ function saveScheduleForm(){
   }
 
   if(editingScheduleId){
-    for(i=0; i<schedules[selectedDateKey].length; i++){
+    var i;
+    for(i=0;i<schedules[selectedDateKey].length;i++){
       if(schedules[selectedDateKey][i].id === editingScheduleId){
-        schedules[selectedDateKey][i].category = category;
-        schedules[selectedDateKey][i].time = time;
-        schedules[selectedDateKey][i].text = text;
-        schedules[selectedDateKey][i].memo = memo;
+        schedules[selectedDateKey][i] = {
+          id:schedules[selectedDateKey][i].id,
+          category:category,
+          time:time,
+          text:text,
+          memo:memo
+        };
       }
     }
 
@@ -1652,112 +1565,100 @@ function saveScheduleForm(){
   });
 
   schedules[selectedDateKey] = sortEvents(schedules[selectedDateKey]);
+
   saveSchedulesData();
   renderScheduleList();
   renderCalendar();
   setFormToAddMode();
-
   alert("予定を追加しました✨");
 }
 
-function getUniqueCategories(events, limit){
-  var result = [];
+function uniqueCategoryList(events){
+  var seen = {};
+  var arr = [];
   var i;
-  for(i=0; i<events.length; i++){
-    if(result.indexOf(events[i].category) === -1){
-      result.push(events[i].category);
-    }
-    if(result.length >= limit){
-      break;
+  for(i=0;i<events.length;i++){
+    var c = events[i].category;
+    if(!seen[c]){
+      seen[c] = true;
+      arr.push(c);
     }
   }
-  return result;
+  return arr;
 }
 
 function renderCalendar(){
   var year = calendarDate.getFullYear();
   var month = calendarDate.getMonth();
+
+  document.getElementById("calendarTitle").innerHTML = year + "年 " + (month + 1) + "月";
+
   var firstDay = new Date(year, month, 1).getDay();
   var lastDate = new Date(year, month + 1, 0).getDate();
+
   var today = new Date();
   var calendar = document.getElementById("calendar");
-  var i, day, dateKey, events, isToday, cell, dateNum, count, badgeRow, uniqueCategories, j, category, meta, badge, line, more, empty;
-
-  document.getElementById("calendarTitle").innerHTML =
-    year + "年 " + (month + 1) + "月";
-
   calendar.innerHTML = "";
 
-  for(i=0; i<firstDay; i++){
-    empty = document.createElement("div");
+  var i;
+  for(i=0;i<firstDay;i++){
+    var empty = document.createElement("div");
     empty.className = "calendarCell empty";
     calendar.appendChild(empty);
   }
 
-  for(day=1; day<=lastDate; day++){
-    dateKey = getDateKey(year, month, day);
-    events = getEventsForDate(dateKey);
+  var day;
+  for(day=1;day<=lastDate;day++){
+    var dateKey = getDateKey(year, month, day);
+    var events = getEventsForDate(dateKey);
 
-    isToday =
+    var isToday =
       today.getFullYear() === year &&
       today.getMonth() === month &&
       today.getDate() === day;
 
-    cell = document.createElement("div");
+    var cell = document.createElement("div");
     cell.className = "calendarCell";
+
     if(isToday){
       cell.className += " today";
     }
+
     if(events.length > 0){
       cell.className += " hasEvent";
     }
 
-    cell.setAttribute("data-datekey", dateKey);
-    cell.onclick = function(){
-      openScheduleModal(this.getAttribute("data-datekey"));
-    };
+    cell.onclick = (function(key){
+      return function(){
+        openScheduleModal(key);
+      };
+    })(dateKey);
 
-    dateNum = document.createElement("div");
+    var dateNum = document.createElement("div");
     dateNum.className = "dateNum";
-    dateNum.appendChild(document.createTextNode(day));
+    dateNum.textContent = day;
     cell.appendChild(dateNum);
 
     if(events.length > 0){
-      count = document.createElement("div");
+      var count = document.createElement("div");
       count.className = "eventCount";
-      count.appendChild(document.createTextNode(events.length + "件"));
+      count.textContent = events.length + "件";
       cell.appendChild(count);
 
-      badgeRow = document.createElement("div");
-      badgeRow.className = "miniBadgeRow";
-
-      uniqueCategories = getUniqueCategories(events, 3);
-      for(j=0; j<uniqueCategories.length; j++){
-        category = uniqueCategories[j];
-        meta = getCategoryMeta(category);
-        badge = document.createElement("span");
-        badge.className = "miniBadge " + meta.className;
-        badge.appendChild(document.createTextNode(category));
-        badgeRow.appendChild(badge);
-      }
-      cell.appendChild(badgeRow);
-
-      for(j=0; j<events.length && j<2; j++){
-        meta = getCategoryMeta(events[j].category);
-        line = document.createElement("div");
+      var maxEvents = events.length > 2 ? 2 : events.length;
+      var j;
+      for(j=0;j<maxEvents;j++){
+        var meta = getCategoryMeta(events[j].category);
+        var line = document.createElement("div");
         line.className = "eventLine " + meta.borderClass;
-        line.appendChild(
-          document.createTextNode(
-            (events[j].time ? events[j].time + " " : "") + events[j].text
-          )
-        );
+        line.textContent = (events[j].time ? events[j].time + " " : "") + events[j].text;
         cell.appendChild(line);
       }
 
       if(events.length > 2){
-        more = document.createElement("div");
+        var more = document.createElement("div");
         more.className = "moreLine";
-        more.appendChild(document.createTextNode("ほか " + (events.length - 2) + "件"));
+        more.textContent = "ほか " + (events.length - 2) + "件";
         cell.appendChild(more);
       }
     }
@@ -1772,107 +1673,136 @@ function changeMonth(step){
   calendarDate.setMonth(calendarDate.getMonth() + step);
   renderCalendar();
 }
-
 renderCalendar();
 
 function weatherCodeToJapanese(code){
   var map = {
-    0: { text:"快晴", icon:"☀️" },
-    1: { text:"晴れ", icon:"🌤️" },
-    2: { text:"晴れ時々くもり", icon:"⛅" },
-    3: { text:"くもり", icon:"☁️" },
-    45: { text:"霧", icon:"🌫️" },
-    48: { text:"霧", icon:"🌫️" },
-    51: { text:"弱い霧雨", icon:"🌦️" },
-    53: { text:"霧雨", icon:"🌦️" },
-    55: { text:"強い霧雨", icon:"🌧️" },
-    56: { text:"弱い着氷性の霧雨", icon:"🌧️" },
-    57: { text:"強い着氷性の霧雨", icon:"🌧️" },
-    61: { text:"弱い雨", icon:"🌦️" },
-    63: { text:"雨", icon:"🌧️" },
-    65: { text:"強い雨", icon:"🌧️" },
-    66: { text:"弱い着氷性の雨", icon:"🌧️" },
-    67: { text:"強い着氷性の雨", icon:"🌧️" },
-    71: { text:"弱い雪", icon:"❄️" },
-    73: { text:"雪", icon:"❄️" },
-    75: { text:"大雪", icon:"❄️" },
-    77: { text:"雪の粒", icon:"❄️" },
-    80: { text:"にわか雨", icon:"🌦️" },
-    81: { text:"やや強いにわか雨", icon:"🌧️" },
-    82: { text:"激しいにわか雨", icon:"⛈️" },
-    85: { text:"にわか雪", icon:"🌨️" },
-    86: { text:"激しいにわか雪", icon:"🌨️" },
-    95: { text:"雷雨", icon:"⛈️" },
-    96: { text:"ひょうを伴う雷雨", icon:"⛈️" },
-    99: { text:"激しい雷雨", icon:"⛈️" }
+    0:{ text:"快晴", icon:"☀️" },
+    1:{ text:"晴れ", icon:"🌤️" },
+    2:{ text:"晴れ時々くもり", icon:"⛅" },
+    3:{ text:"くもり", icon:"☁️" },
+    45:{ text:"霧", icon:"🌫️" },
+    48:{ text:"霧", icon:"🌫️" },
+    51:{ text:"弱い霧雨", icon:"🌦️" },
+    53:{ text:"霧雨", icon:"🌦️" },
+    55:{ text:"強い霧雨", icon:"🌧️" },
+    61:{ text:"弱い雨", icon:"🌦️" },
+    63:{ text:"雨", icon:"🌧️" },
+    65:{ text:"強い雨", icon:"🌧️" },
+    71:{ text:"弱い雪", icon:"❄️" },
+    73:{ text:"雪", icon:"❄️" },
+    75:{ text:"大雪", icon:"❄️" },
+    80:{ text:"にわか雨", icon:"🌦️" },
+    81:{ text:"やや強いにわか雨", icon:"🌧️" },
+    82:{ text:"激しいにわか雨", icon:"⛈️" },
+    85:{ text:"にわか雪", icon:"🌨️" },
+    86:{ text:"激しいにわか雪", icon:"🌨️" },
+    95:{ text:"雷雨", icon:"⛈️" },
+    96:{ text:"ひょうを伴う雷雨", icon:"⛈️" },
+    99:{ text:"激しい雷雨", icon:"⛈️" }
   };
 
   return map[code] || { text:"天気情報取得", icon:"🌈" };
 }
 
-async function reverseGeocode(lat, lon){
+function getJSON(url, onSuccess, onError){
+  if(window.fetch){
+    fetch(url)
+      .then(function(res){
+        if(!res.ok){
+          throw new Error("network");
+        }
+        return res.json();
+      })
+      .then(function(data){
+        onSuccess(data);
+      })
+      .catch(function(){
+        onError();
+      });
+    return;
+  }
+
   try{
-    var url =
-      "https://geocoding-api.open-meteo.com/v1/reverse?latitude=" +
-      lat + "&longitude=" + lon + "&language=ja";
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", url, true);
+    xhr.onreadystatechange = function(){
+      if(xhr.readyState === 4){
+        if(xhr.status >= 200 && xhr.status < 300){
+          try{
+            var data = JSON.parse(xhr.responseText);
+            onSuccess(data);
+          }catch(e){
+            onError();
+          }
+        }else{
+          onError();
+        }
+      }
+    };
+    xhr.send();
+  }catch(e){
+    onError();
+  }
+}
 
-    var res = await fetch(url);
-    var data = await res.json();
+function reverseGeocode(lat, lon, callback){
+  var url = "https://geocoding-api.open-meteo.com/v1/reverse?latitude=" + lat + "&longitude=" + lon + "&language=ja";
 
+  getJSON(url, function(data){
     if(data && data.results && data.results.length > 0){
       var place = data.results[0];
       var admin1 = place.admin1 || "";
       var name = place.name || "";
-      return (admin1 + " " + name).replace(/^\s+|\s+$/g,"");
+      callback((admin1 + " " + name).replace(/^\s+|\s+$/g,""));
+      return;
     }
-  }catch(e){
-  }
-
-  return "現在地";
+    callback("現在地");
+  }, function(){
+    callback("現在地");
+  });
 }
 
-async function fetchWeather(lat, lon){
+function fetchWeather(lat, lon){
   var weatherText = document.getElementById("weatherText");
   var weatherIcon = document.getElementById("weatherIcon");
 
   weatherText.innerHTML = "天気情報を取得しています...";
   weatherIcon.innerHTML = "📡";
 
-  try{
-    var placeName = await reverseGeocode(lat, lon);
+  reverseGeocode(lat, lon, function(placeName){
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1";
 
-    var url =
-      "https://api.open-meteo.com/v1/forecast?latitude=" + lat +
-      "&longitude=" + lon +
-      "&current=temperature_2m,weather_code" +
-      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
-      "&timezone=auto&forecast_days=1";
+    getJSON(url, function(data){
+      try{
+        var code = data.current.weather_code;
+        var weather = weatherCodeToJapanese(code);
 
-    var res = await fetch(url);
-    var data = await res.json();
+        var currentTemp = Math.round(data.current.temperature_2m);
+        var maxTemp = Math.round(data.daily.temperature_2m_max[0]);
+        var minTemp = Math.round(data.daily.temperature_2m_min[0]);
+        var rain = 0;
 
-    var code = data.current.weather_code;
-    var weather = weatherCodeToJapanese(code);
+        if(data.daily && data.daily.precipitation_probability_max && typeof data.daily.precipitation_probability_max[0] !== "undefined"){
+          rain = Math.round(data.daily.precipitation_probability_max[0]);
+        }
 
-    var currentTemp = Math.round(data.current.temperature_2m);
-    var maxTemp = Math.round(data.daily.temperature_2m_max[0]);
-    var minTemp = Math.round(data.daily.temperature_2m_min[0]);
-    var rain = Math.round(data.daily.precipitation_probability_max[0] || 0);
-
-    weatherIcon.innerHTML = weather.icon;
-
-    weatherText.innerHTML =
-      placeName + "<br>" +
-      weather.text + "<br>" +
-      "現在 " + currentTemp + "℃<br>" +
-      "最高" + maxTemp + "℃ / 最低" + minTemp + "℃<br>" +
-      "降水確率" + rain + "%";
-
-  }catch(error){
-    weatherIcon.innerHTML = "⚠️";
-    weatherText.innerHTML =
-      "天気情報の取得に失敗しました。<br>通信状態を確認してもう一度お試しください。";
-  }
+        weatherIcon.innerHTML = weather.icon;
+        weatherText.innerHTML =
+          placeName + "<br>" +
+          weather.text + "<br>" +
+          "現在 " + currentTemp + "℃<br>" +
+          "最高" + maxTemp + "℃ / 最低" + minTemp + "℃<br>" +
+          "降水確率" + rain + "%";
+      }catch(e){
+        weatherIcon.innerHTML = "⚠️";
+        weatherText.innerHTML = "天気情報の取得に失敗しました。<br>通信状態を確認してもう一度お試しください。";
+      }
+    }, function(){
+      weatherIcon.innerHTML = "⚠️";
+      weatherText.innerHTML = "天気情報の取得に失敗しました。<br>通信状態を確認してもう一度お試しください。";
+    });
+  });
 }
 
 function loadWeatherByGPS(){
@@ -1891,8 +1821,7 @@ function loadWeatherByGPS(){
     location.hostname !== "127.0.0.1"
   ){
     weatherIcon.innerHTML = "⚠️";
-    weatherText.innerHTML =
-      "GPSはHTTPS環境で動作します。<br>スマホで直接HTMLを開くと位置情報が使えない場合があります。";
+    weatherText.innerHTML = "GPSはHTTPS環境で動作します。<br>スマホで直接HTMLを開くと位置情報が使えない場合があります。";
     return;
   }
 
@@ -1904,8 +1833,8 @@ function loadWeatherByGPS(){
       var lat = position.coords.latitude;
       var lon = position.coords.longitude;
 
-      localStorage.setItem("lastLat", String(lat));
-      localStorage.setItem("lastLon", String(lon));
+      localStorage.setItem("lastLat", lat);
+      localStorage.setItem("lastLon", lon);
 
       fetchWeather(lat, lon);
     },
@@ -1914,12 +1843,16 @@ function loadWeatherByGPS(){
 
       var msg = "GPSの取得に失敗しました。";
 
-      if(error.code === error.PERMISSION_DENIED){
-        msg = "位置情報の許可がOFFです。<br>ブラウザの位置情報を許可してください。";
-      }else if(error.code === error.POSITION_UNAVAILABLE){
-        msg = "現在地を取得できませんでした。<br>電波状況をご確認ください。";
-      }else if(error.code === error.TIMEOUT){
-        msg = "位置情報の取得がタイムアウトしました。<br>もう一度お試しください。";
+      switch(error.code){
+        case error.PERMISSION_DENIED:
+          msg = "位置情報の許可がOFFです。<br>ブラウザの位置情報を許可してください。";
+          break;
+        case error.POSITION_UNAVAILABLE:
+          msg = "現在地を取得できませんでした。<br>電波状況をご確認ください。";
+          break;
+        case error.TIMEOUT:
+          msg = "位置情報の取得がタイムアウトしました。<br>もう一度お試しください。";
+          break;
       }
 
       weatherText.innerHTML = msg;
@@ -1939,6 +1872,316 @@ function loadWeatherByGPS(){
   );
 }
 
+/* 日本の国クイズ */
+var japanQuizState = {
+  questions: [],
+  index: 0,
+  score: 0,
+  sourceUrl: "https://restcountries.com/v3.1/name/japan?fullText=true",
+  fromCache: false
+};
+
+function shuffleArray(array){
+  var arr = array.slice();
+  var i, j, temp;
+  for(i=arr.length-1;i>0;i--){
+    j = Math.floor(Math.random() * (i + 1));
+    temp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = temp;
+  }
+  return arr;
+}
+
+function getJapanCurrencyLabel(country){
+  var codes = [];
+  var code, info, name, symbol;
+
+  if(country && country.currencies){
+    for(code in country.currencies){
+      if(country.currencies.hasOwnProperty(code)){
+        codes.push(code);
+      }
+    }
+  }
+
+  code = codes.length ? codes[0] : "JPY";
+  info = (country && country.currencies && country.currencies[code]) ? country.currencies[code] : {};
+  name = info.name || "Japanese yen";
+  symbol = info.symbol || "¥";
+
+  return {
+    code: code,
+    label: symbol + " " + name + " (" + code + ")"
+  };
+}
+
+function buildJapanQuizQuestions(country){
+  var currency = getJapanCurrencyLabel(country);
+  var timezone = "UTC+09:00";
+  var callingCode = "+81";
+  var postalFormat = "###-####";
+  var areaText = "377,930 km²";
+  var populationText = "123,210,000人";
+  var carSide = "左側通行";
+
+  if(country){
+    if(country.timezones && country.timezones.length){
+      timezone = country.timezones[0];
+    }
+
+    if(country.idd && country.idd.root && country.idd.suffixes && country.idd.suffixes.length){
+      callingCode = country.idd.root + country.idd.suffixes[0];
+    }
+
+    if(country.postalCode && country.postalCode.format){
+      postalFormat = country.postalCode.format;
+    }
+
+    if(country.area){
+      areaText = Math.round(country.area).toLocaleString("ja-JP") + " km²";
+    }
+
+    if(country.population){
+      populationText = Number(country.population).toLocaleString("ja-JP") + "人";
+    }
+
+    if(country.car && country.car.side === "right"){
+      carSide = "右側通行";
+    }
+  }
+
+  var baseQuestions = [
+    {
+      question:"日本の首都はどこ？",
+      choices:shuffleArray(["東京","大阪","京都","札幌"]),
+      answer:"東京"
+    },
+    {
+      question:"日本の通貨コードは？",
+      choices:shuffleArray([currency.code,"USD","CNY","KRW"]),
+      answer:currency.code
+    },
+    {
+      question:"日本で主に使われる言語は？",
+      choices:shuffleArray(["日本語","英語","中国語","韓国語"]),
+      answer:"日本語"
+    },
+    {
+      question:"日本の標準時は？",
+      choices:shuffleArray([timezone,"UTC+08:00","UTC+10:00","UTC+07:00"]),
+      answer:timezone
+    },
+    {
+      question:"日本の国際電話番号は？",
+      choices:shuffleArray([callingCode,"+82","+86","+66"]),
+      answer:callingCode
+    },
+    {
+      question:"日本の車はどちら側通行？",
+      choices:shuffleArray([carSide,"右側通行","中央通行","地域で毎回変わる"]),
+      answer:carSide
+    },
+    {
+      question:"日本の郵便番号の基本形式は？",
+      choices:shuffleArray([postalFormat,"#####","AA-0000","000-00"]),
+      answer:postalFormat
+    },
+    {
+      question:"日本はどの地域に分類される？",
+      choices:shuffleArray(["アジア","ヨーロッパ","北アメリカ","オセアニア"]),
+      answer:"アジア"
+    },
+    {
+      question:"日本のより細かい地域区分は？",
+      choices:shuffleArray(["東アジア","東南アジア","南アジア","中央アジア"]),
+      answer:"東アジア"
+    },
+    {
+      question:"日本の面積に最も近いのは？",
+      choices:shuffleArray([areaText,"150,000 km²","900,000 km²","2,500,000 km²"]),
+      answer:areaText
+    },
+    {
+      question:"日本の人口に最も近いのは？",
+      choices:shuffleArray([populationText,"6,500万人","3,300万人","2億4,000万人"]),
+      answer:populationText
+    },
+    {
+      question:"日本の通貨として正しいのは？",
+      choices:shuffleArray([currency.label,"$ US Dollar (USD)","₩ South Korean won (KRW)","¥ Chinese yuan (CNY)"]),
+      answer:currency.label
+    }
+  ];
+
+  return shuffleArray(baseQuestions).slice(0, 6);
+}
+
+function updateQuizSource(){
+  var sourceEl = document.getElementById("quizSource");
+
+  if(japanQuizState.fromCache){
+    sourceEl.innerHTML =
+      "取得元：<a href='" + japanQuizState.sourceUrl + "' target='_blank' rel='noopener noreferrer'>REST Countries API（Japan）</a><br>" +
+      "※ 通信失敗のため前回保存データを使用中";
+    return;
+  }
+
+  sourceEl.innerHTML =
+    "取得元：<a href='" + japanQuizState.sourceUrl + "' target='_blank' rel='noopener noreferrer'>REST Countries API（Japan）</a>";
+}
+
+function renderJapanQuiz(){
+  var status = document.getElementById("quizStatus");
+  var questionEl = document.getElementById("quizQuestion");
+  var choicesEl = document.getElementById("quizChoices");
+  var resultEl = document.getElementById("quizResult");
+  var nextBtn = document.getElementById("nextQuizBtn");
+
+  updateQuizSource();
+
+  if(!japanQuizState.questions.length || japanQuizState.index >= japanQuizState.questions.length){
+    status.innerHTML = "終了しました✨ " + japanQuizState.questions.length + "問中 " + japanQuizState.score + "問正解";
+    questionEl.innerHTML = "🎉 日本クイズ終了です";
+    choicesEl.innerHTML = "";
+    resultEl.innerHTML = "もう一度取得すると、新しい並びで出題します。";
+    nextBtn.style.display = "none";
+    return;
+  }
+
+  var current = japanQuizState.questions[japanQuizState.index];
+
+  if(japanQuizState.fromCache){
+    status.innerHTML = "問題 " + (japanQuizState.index + 1) + " / " + japanQuizState.questions.length + "　正解 " + japanQuizState.score + "問　（前回データ使用中）";
+  }else{
+    status.innerHTML = "問題 " + (japanQuizState.index + 1) + " / " + japanQuizState.questions.length + "　正解 " + japanQuizState.score + "問";
+  }
+
+  questionEl.textContent = current.question;
+  choicesEl.innerHTML = "";
+  resultEl.innerHTML = "";
+  nextBtn.style.display = "none";
+
+  var i;
+  for(i=0;i<current.choices.length;i++){
+    var choice = current.choices[i];
+    var btn = document.createElement("button");
+    btn.className = "quizChoiceBtn";
+    btn.textContent = choice;
+    btn.onclick = (function(choiceText){
+      return function(){
+        answerJapanQuiz(choiceText);
+      };
+    })(choice);
+    choicesEl.appendChild(btn);
+  }
+}
+
+function answerJapanQuiz(selectedChoice){
+  var current = japanQuizState.questions[japanQuizState.index];
+  if(!current){ return; }
+
+  var buttons = document.querySelectorAll("#quizChoices .quizChoiceBtn");
+  var resultEl = document.getElementById("quizResult");
+  var nextBtn = document.getElementById("nextQuizBtn");
+  var i;
+
+  for(i=0;i<buttons.length;i++){
+    buttons[i].disabled = true;
+
+    if(buttons[i].textContent === current.answer){
+      buttons[i].className += " correct";
+    }else if(buttons[i].textContent === selectedChoice){
+      buttons[i].className += " wrong";
+    }
+  }
+
+  if(selectedChoice === current.answer){
+    japanQuizState.score++;
+    resultEl.innerHTML = "⭕ 正解です！";
+  }else{
+    resultEl.innerHTML = "❌ ちがいます。正解は「" + current.answer + "」です。";
+  }
+
+  nextBtn.style.display = "block";
+
+  if(japanQuizState.index === japanQuizState.questions.length - 1){
+    nextBtn.textContent = "結果を見る";
+  }else{
+    nextBtn.textContent = "次の問題へ";
+  }
+}
+
+function nextJapanQuiz(){
+  japanQuizState.index++;
+  renderJapanQuiz();
+}
+
+function loadJapanQuiz(){
+  var status = document.getElementById("quizStatus");
+  var questionEl = document.getElementById("quizQuestion");
+  var choicesEl = document.getElementById("quizChoices");
+  var resultEl = document.getElementById("quizResult");
+  var nextBtn = document.getElementById("nextQuizBtn");
+  var sourceEl = document.getElementById("quizSource");
+
+  status.innerHTML = "インターネットから日本の国データを取得しています...";
+  questionEl.innerHTML = "少し待ってください...";
+  choicesEl.innerHTML = "";
+  resultEl.innerHTML = "";
+  nextBtn.style.display = "none";
+  sourceEl.innerHTML = "";
+
+  getJSON(japanQuizState.sourceUrl, function(data){
+    try{
+      var country = data[0];
+
+      localStorage.setItem("lastJapanCountryData", JSON.stringify(country));
+
+      japanQuizState.questions = buildJapanQuizQuestions(country);
+      japanQuizState.index = 0;
+      japanQuizState.score = 0;
+      japanQuizState.fromCache = false;
+
+      renderJapanQuiz();
+    }catch(e){
+      loadJapanQuizFromCacheOrError();
+    }
+  }, function(){
+    loadJapanQuizFromCacheOrError();
+  });
+}
+
+function loadJapanQuizFromCacheOrError(){
+  var cached = localStorage.getItem("lastJapanCountryData");
+
+  if(cached){
+    try{
+      var country = JSON.parse(cached);
+
+      japanQuizState.questions = buildJapanQuizQuestions(country);
+      japanQuizState.index = 0;
+      japanQuizState.score = 0;
+      japanQuizState.fromCache = true;
+
+      renderJapanQuiz();
+      return;
+    }catch(e){}
+  }
+
+  japanQuizState.questions = [];
+  japanQuizState.index = 0;
+  japanQuizState.score = 0;
+  japanQuizState.fromCache = false;
+
+  document.getElementById("quizStatus").innerHTML = "日本クイズの取得に失敗しました";
+  document.getElementById("quizQuestion").innerHTML = "通信状態を確認して、もう一度お試しください。";
+  document.getElementById("quizResult").innerHTML = "";
+  document.getElementById("quizSource").innerHTML =
+    "取得先：<a href='" + japanQuizState.sourceUrl + "' target='_blank' rel='noopener noreferrer'>REST Countries API</a>";
+}
+
+loadJapanQuiz();
 loadWeatherByGPS();
 
 </script>
